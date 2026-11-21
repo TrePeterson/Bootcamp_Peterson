@@ -3,6 +3,10 @@ package org.example;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -24,11 +28,13 @@ public class UserInterface {
     private final Scanner scanner;
     private final PrintStream output;
     private final DealershipFileManager fileManager;
+    private final ContractDataManager contractManager;
     private final boolean useColor;
     private Dealership dealership;
+    private boolean recoveryRequired;
 
     public UserInterface() {
-        this(new Scanner(System.in), System.out, new DealershipFileManager(),
+        this(new Scanner(System.in), System.out, new DealershipFileManager(), new ContractDataManager(),
                 !"false".equalsIgnoreCase(System.getProperty("dealership.color", "true"))
                         && System.getenv("NO_COLOR") == null);
     }
@@ -36,9 +42,16 @@ public class UserInterface {
     // Supplying input/output and a file manager lets tests exercise the actual menus safely.
     public UserInterface(Scanner scanner, PrintStream output,
                          DealershipFileManager fileManager, boolean useColor) {
+        this(scanner, output, fileManager,
+                new ContractDataManager(fileManager.getFilePath().resolveSibling("contracts.csv")), useColor);
+    }
+
+    public UserInterface(Scanner scanner, PrintStream output, DealershipFileManager fileManager,
+                         ContractDataManager contractManager, boolean useColor) {
         this.scanner = scanner;
         this.output = output;
         this.fileManager = fileManager;
+        this.contractManager = contractManager;
         this.useColor = useColor;
     }
 
@@ -65,19 +78,23 @@ public class UserInterface {
                         case "7" -> processGetAllVehiclesRequest();
                         case "8" -> processAddVehicleRequest();
                         case "9" -> processRemoveVehicleRequest();
+                        case "10" -> processSellOrLeaseVehicleRequest();
                         default -> {
-                            warning("Choose a menu number from 1 to 9, or 99 to quit.");
+                            warning("Choose a menu number from 1 to 10, or 99 to quit.");
                             continue;
                         }
                     }
                 } catch (CancelledInput exception) {
                     info("Action cancelled. Inventory unchanged.");
                 }
+                if (recoveryRequired) {
+                    return;
+                }
                 output.print("\n  Press Enter to return to the main menu: ");
                 readLine();
             }
         } catch (NoSuchElementException exception) {
-            info("Input closed. Completed saves are already in inventory.csv.");
+            info("Input closed. Completed inventory changes and contracts are already saved.");
         }
     }
 
@@ -102,7 +119,7 @@ public class UserInterface {
         output.println();
         border(RED);
         boxLine(dealership.getName().toUpperCase(Locale.ROOT), WHITE);
-        boxLine("THE INVENTORY NOTEBOOK  /  Find your next chapter.", VIOLET);
+        boxLine("THE DEALERSHIP NOTEBOOK  /  Inventory, sales and leases.", VIOLET);
         boxLine(dealership.getAddress() + "  |  " + dealership.getPhone(), GRAY);
         border(RED);
         boxLine(dealership.getAllVehicles().size() + " vehicles in stock  |  Total asking value: "
@@ -120,6 +137,7 @@ public class UserInterface {
         boxLine("MANAGE INVENTORY", VIOLET);
         boxLine("  8  Add a vehicle", WHITE);
         boxLine("  9  Remove a vehicle", WHITE);
+        boxLine(" 10  Sell / lease a vehicle", WHITE);
         boxLine(" 99  Quit", WHITE);
         border(RED);
         output.print("  Your choice > ");
@@ -231,6 +249,139 @@ public class UserInterface {
         Dealership updated = copyDealership();
         updated.removeVehicle(vehicle);
         saveChange(updated, "Removed " + vehicle.getMake() + " " + vehicle.getModel() + " (VIN " + vin + ").");
+    }
+
+    public void processSellOrLeaseVehicleRequest() {
+        if (dealership.getAllVehicles().isEmpty()) {
+            info("There are no vehicles available to sell or lease.");
+            return;
+        }
+        formTitle("SELL / LEASE A VEHICLE", "Choose a VIN, enter the customer details, then review the contract.");
+        int vin = readInteger("VIN to sell or lease", 1, Integer.MAX_VALUE);
+        Vehicle vehicle = dealership.findVehicleByVin(vin);
+        if (vehicle == null) {
+            info("No vehicle has VIN " + vin + ". No contract was recorded.");
+            return;
+        }
+        displayVehicles(List.of(vehicle));
+        boolean sale = readContractType();
+        LocalDate contractDate = readContractDate();
+        if (!sale && contractDate.getYear() - vehicle.getYear() > 3) {
+            warning("A vehicle over 3 years old cannot be leased on this contract date.");
+            info("This vehicle can still be sold. No contract was recorded.");
+            return;
+        }
+        String customerName = readText("Customer name", false);
+        String customerEmail = readEmail();
+        String date = contractDate.format(DateTimeFormatter.BASIC_ISO_DATE);
+
+        // A single Contract reference can hold either subtype: the overrides do the pricing.
+        Contract contract;
+        if (sale) {
+            boolean finance = confirm("Finance this sale? (Y/N)");
+            contract = new SalesContract(date, customerName, customerEmail, vehicle, finance);
+        } else {
+            contract = new LeaseContract(date, customerName, customerEmail, vehicle);
+        }
+        displayContract(contract);
+        if (!confirm("Save this contract and remove VIN " + vin + " from inventory? (Y/N)")) {
+            info("Contract cancelled. Inventory unchanged.");
+            return;
+        }
+
+        Dealership updated = copyDealership();
+        updated.removeVehicle(vehicle);
+        try {
+            // The manager appends the contract, saves inventory, and rolls back the append on failure.
+            contractManager.saveContract(contract, updated, fileManager);
+            dealership = updated;
+            success((sale ? "Sale" : "Lease") + " recorded for VIN " + vin + ". Vehicle removed from inventory.");
+            info("Contract saved to " + contractManager.getFilePath());
+            info("Inventory now contains " + dealership.getAllVehicles().size() + " vehicles.");
+        } catch (IOException exception) {
+            if (exception.getSuppressed().length > 0) {
+                recoveryRequired = true;
+                warning("The save failed and automatic recovery also failed. Session stopped.");
+                info("Check the contracts and inventory files before retrying this transaction.");
+            } else {
+                warning("Contract not completed. Your inventory was not changed.");
+            }
+            info(exception.getMessage());
+        }
+    }
+
+    private boolean readContractType() {
+        while (true) {
+            String type = readFormInput("Sale or lease? (S/L)");
+            if (type.equalsIgnoreCase("s") || type.equalsIgnoreCase("sale")) {
+                return true;
+            }
+            if (type.equalsIgnoreCase("l") || type.equalsIgnoreCase("lease")) {
+                return false;
+            }
+            warning("Enter S for a sale or L for a lease.");
+        }
+    }
+
+    private LocalDate readContractDate() {
+        DateTimeFormatter dashed = DateTimeFormatter.ofPattern("uuuu-MM-dd")
+                .withResolverStyle(ResolverStyle.STRICT);
+        while (true) {
+            String value = readFormInput("Contract date (YYYY-MM-DD or YYYYMMDD; Enter for today)");
+            if (value.isEmpty()) {
+                return LocalDate.now();
+            }
+            try {
+                if (value.matches("[0-9]{8}")) {
+                    LocalDate date = LocalDate.parse(value, DateTimeFormatter.BASIC_ISO_DATE);
+                    if (date.getYear() > 0) {
+                        return date;
+                    }
+                }
+                if (value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")) {
+                    LocalDate date = LocalDate.parse(value, dashed);
+                    if (date.getYear() > 0) {
+                        return date;
+                    }
+                }
+            } catch (DateTimeParseException exception) {
+                // Re-prompt for impossible dates as well as incorrectly formatted input.
+            }
+            warning("Enter a real date, such as 2026-11-20 or 20261120.");
+        }
+    }
+
+    private String readEmail() {
+        while (true) {
+            String email = readText("Customer email", false);
+            if (email.matches("[^\\s@]+@[^\\s@.]+(?:\\.[^\\s@.]+)+")) {
+                return email;
+            }
+            warning("Enter an email address such as name@example.com.");
+        }
+    }
+
+    private void displayContract(Contract contract) {
+        box("REVIEW " + (contract instanceof SalesContract ? "SALES" : "LEASE") + " CONTRACT");
+        info("Date: " + contract.getDate() + "  |  Customer: " + contract.getCustomerName());
+        info("Email: " + contract.getCustomerEmail());
+        info("Vehicle price: " + money(contract.getVehicleSold().getPrice()));
+        if (contract instanceof SalesContract sale) {
+            info("Sales tax: " + money(sale.getSalesTaxAmount()));
+            info("Recording fee: " + money(sale.getRecordingFee()));
+            info("Processing fee: " + money(sale.getProcessingFee()));
+            info("Payment: " + (sale.isFinance() ? "Financed" : "Cash / no financing"));
+            if (sale.isFinance()) {
+                info("Annual rate: " + sale.getAnnualInterestRate().multiply(new BigDecimal("100"))
+                        .stripTrailingZeros().toPlainString() + "%  |  Term: " + sale.getLoanTermMonths() + " months");
+            }
+        } else if (contract instanceof LeaseContract lease) {
+            info("Expected ending value: " + money(lease.getExpectedEndingValue()));
+            info("Lease fee: " + money(lease.getLeaseFee()));
+            info("Annual rate: 4%  |  Term: " + lease.getLoanTermMonths() + " months");
+        }
+        info("Contract total before financing interest: " + money(contract.getTotalPrice()));
+        info("Monthly payment: " + money(contract.getMonthlyPayment()));
     }
 
     private Dealership copyDealership() {
