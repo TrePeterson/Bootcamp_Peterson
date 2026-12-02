@@ -1,0 +1,9 @@
+Title,Story
+"Choose a restaurant","As a customer, I can start at the Krusty Krab or the Chum Bucket, see its menu, and find the restaurant name on my receipt."
+"Start or cancel a sale","As a cashier, I can begin a fresh order, cancel without writing a receipt, or exit from Home."
+"Choose and customize a signature","As a customer, I can pick a prepared burger or chum dish, choose its base and size, adjust toppings, and add it to the cart."
+"Price toppings and extra portions","As a customer, I can choose extra portions for individual toppings and see the correct size-based meat and cheese charges."
+"Order drinks and sides separately","As a customer, I can buy a drink by flavor and size, or buy a main side with or without a patty."
+"Review an itemized order","As a cashier, I can show every item and its customizations in the order added, check the total, and prevent checkout of an empty cart."
+"Save confirmed receipts","As a cashier, I can confirm a sale, find its dated receipt in the receipts folder, and start a new order."
+"Explain the design in class","As a presenter, I can open the class diagram, run the application in VS Code, and explain a code example during the ten-minute demonstration."

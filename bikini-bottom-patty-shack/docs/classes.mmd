@@ -1,0 +1,155 @@
+classDiagram
+    direction TB
+
+    class ShopApp {
+        -Order order
+        -ReceiptWriter receipts
+        +main(String[] args) void$
+    }
+    class AppSettings
+    class PageDeck
+    class ShopTheme
+    class CityHome
+    class RestaurantMenu
+    class EntreeBuilder {
+        -Signature signature
+        -currentEntree() Entree
+    }
+    class Order {
+        -Restaurant restaurant
+        -Fulfillment fulfillment
+        -String deliveryAddress
+        -List~MenuItem~ items
+        +add(MenuItem item) void
+        +removeAt(int index) void
+        +totalCents() int
+        +describe() String
+    }
+    class ReceiptWriter {
+        +save(Order order) Path
+    }
+
+    class Restaurant {
+        <<enumeration>>
+        KRUSTY_KRAB
+        CHUM_BUCKET
+        -Map SIGNATURES$
+        +menu() Menu
+        +signatures() List~Signature~
+    }
+    class SignatureFactory {
+        <<interface>>
+        +forRestaurant(Restaurant restaurant) SignatureFactory$
+        +createSignatures(Menu menu) List~Signature~
+    }
+    class KrustyKrabSignatureFactory
+    class ChumBucketSignatureFactory
+    class Signature {
+        <<record>>
+        -String name
+        -String defaultBase
+        -Map~Topping, Integer~ defaultPortions
+        +startingCents() int
+        +make(String base, Size size, Map portions, Set accompaniments, boolean special) Entree
+    }
+    class Menu {
+        <<record>>
+        -List~String~ buns
+        -List~Topping~ toppings
+        -List~String~ accompaniments
+        -List~String~ drinks
+        -List~String~ sides
+        +baseCents(Size size) int$
+        +drinkCents(Size size) int$
+        +toppingCents(Category category, Size size, int portions) int$
+    }
+    class MenuItem {
+        <<interface>>
+        +priceCents() int
+        +describe() String
+    }
+    class Entree {
+        <<record>>
+        -String base
+        -Size size
+        -Map~Topping, Integer~ portions
+        -Set~String~ accompaniments
+        -boolean special
+        -Signature signature
+        +name() String
+    }
+    class Combo {
+        +priceCents() int
+        +withEntree(Entree entree) Combo
+    }
+    class Drink {
+        <<record>>
+        -String flavor
+        -Size size
+    }
+    class Side {
+        <<record>>
+        -String name
+    }
+    class Topping {
+        <<record>>
+        -String name
+        -Category category
+    }
+    class Size {
+        <<enumeration>>
+        SMALL
+        MEDIUM
+        LARGE
+    }
+    class Category {
+        <<enumeration>>
+        PROTEIN
+        CHEESE
+        REGULAR
+        CONDIMENT
+    }
+
+    ShopApp --> PageDeck : switches screens
+    ShopApp --> AppSettings : saves preferences
+    RestaurantMenu ..> ShopTheme : styles controls
+    EntreeBuilder ..> ShopTheme : styles controls
+    ShopApp ..> CityHome : displays storefronts
+    ShopApp ..> RestaurantMenu : displays menu and cart
+    ShopApp ..> EntreeBuilder : opens for customization
+    ShopApp --> "0..1" Order : manages
+    ShopApp --> "1" ReceiptWriter : saves receipts with
+    ReceiptWriter ..> Order : saves
+    CityHome ..> Restaurant : offers a choice
+    RestaurantMenu --> "1" Order : displays cart
+    EntreeBuilder --> "0..1" Signature : customizes recipe
+
+    Order --> "1" Restaurant : placed at
+    Order --> "0..*" MenuItem : contains
+    Restaurant ..> SignatureFactory : selects factory and requests recipes
+    Restaurant --> "1" Menu : has
+    Restaurant --> "3" Signature : provides recipes
+    SignatureFactory <|.. KrustyKrabSignatureFactory
+    SignatureFactory <|.. ChumBucketSignatureFactory
+    SignatureFactory ..> Signature : creates recipes
+    SignatureFactory ..> Menu : receives catalog
+
+    Signature ..> Entree : creates
+    Entree --> "0..1" Signature : retains recipe
+    MenuItem <|.. Entree
+    MenuItem <|.. Combo
+    Combo *-- "1" Entree
+    Combo *-- "1" Side
+    Combo *-- "1" Drink
+    MenuItem <|.. Drink
+    MenuItem <|.. Side
+    Menu --> "0..*" Topping : offers
+    Signature --> "0..*" Topping : sets default portions
+    Entree --> "0..*" Topping : stores selected portions
+    Topping --> "1" Category : belongs to
+    Entree --> "1" Size : uses
+    Drink --> "1" Size : uses
+    classDef factory fill:#fff0cb,stroke:#9a7329,color:#38280d
+    classDef core fill:#d6e9e4,stroke:#38616a,color:#133840
+    cssClass "SignatureFactory,KrustyKrabSignatureFactory,ChumBucketSignatureFactory" factory
+    cssClass "ShopApp,Order,Restaurant,Entree,Signature" core

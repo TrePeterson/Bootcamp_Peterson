@@ -1,0 +1,2265 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="2760" viewBox="0 0 2600 2760" role="img" aria-labelledby="diagram-title diagram-description">
+<title id="diagram-title">Bikini Bottom Food Shops UML class diagram</title>
+<desc id="diagram-description">Java Swing restaurant ordering and recipe factories. Restaurant selects either the Krusty Krab or Chum Bucket factory to create Signature recipes. A Signature makes a customized Entree, which implements MenuItem along with Drink and Side. A combo bundles an entree, side, and drink. Order tracks pickup or delivery. AppSettings and PageDeck control accessibility and transitions.</desc>
+<style>
+#restaurant-classes .node.factory .label-container > path:first-child { fill: #fff0cb !important; }
+#restaurant-classes .node.factory .label-container > path + path { stroke: #9a7329 !important; }
+#restaurant-classes .node.core .label-container > path:first-child { fill: #d6e9e4 !important; }
+</style>
+<rect width="2600" height="2760" fill="#faf9f3"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#14353c">
+<text x="56" y="64" font-weight="700" font-size="44">Bikini Bottom Food Shops</text>
+<text x="56" y="101" fill="#41636a" font-size="22">UML class diagram · Krusty Krab and Chum Bucket ordering app</text>
+<path d="M56 121H2544" stroke="#b3cbc7"/>
+</g>
+<svg xmlns="http://www.w3.org/2000/svg" id="restaurant-classes" width="2488" class="classDiagram" viewBox="0 0 2487.10205078125 2565.60009765625" role="graphics-document document" aria-roledescription="class" x="56" y="138" height="2566">
+<style>#restaurant-classes{font-family:Segoe UI,Arial,sans-serif;font-size:16px;fill:#16383c;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#restaurant-classes .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#restaurant-classes .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#restaurant-classes .error-icon{fill:#fff4d4;}#restaurant-classes .error-text{fill:#000b2b;stroke:#000b2b;}#restaurant-classes .edge-thickness-normal{stroke-width:1px;}#restaurant-classes .edge-thickness-thick{stroke-width:3.5px;}#restaurant-classes .edge-pattern-solid{stroke-dasharray:0;}#restaurant-classes .edge-thickness-invisible{stroke-width:0;fill:none;}#restaurant-classes .edge-pattern-dashed{stroke-dasharray:3;}#restaurant-classes .edge-pattern-dotted{stroke-dasharray:2;}#restaurant-classes .marker{fill:#45646b;stroke:#45646b;}#restaurant-classes .marker.cross{stroke:#45646b;}#restaurant-classes svg{font-family:Segoe UI,Arial,sans-serif;font-size:16px;}#restaurant-classes p{margin:0;}#restaurant-classes g.classGroup text{fill:#44686c;stroke:none;font-family:Segoe UI,Arial,sans-serif;font-size:10px;}#restaurant-classes g.classGroup text .title{font-weight:bolder;}#restaurant-classes .cluster-label text{fill:#000b2b;}#restaurant-classes .cluster-label span{color:#000b2b;}#restaurant-classes .cluster-label span p{background-color:transparent;}#restaurant-classes .cluster rect{fill:#fff4d4;stroke:hsl(44.6511627907, 60%, 81.568627451%);stroke-width:1px;}#restaurant-classes .cluster text{fill:#000b2b;}#restaurant-classes .cluster span{color:#000b2b;}#restaurant-classes .nodeLabel,#restaurant-classes .edgeLabel{color:#16383c;}#restaurant-classes .noteLabel .nodeLabel,#restaurant-classes .noteLabel .edgeLabel{color:#333;}#restaurant-classes .edgeLabel .label rect{fill:#eaf2ed;}#restaurant-classes .label text{fill:#16383c;}#restaurant-classes .labelBkg{background:#eaf2ed;}#restaurant-classes .edgeLabel .label span{background:#eaf2ed;}#restaurant-classes .classTitle{font-weight:bolder;}#restaurant-classes .node rect,#restaurant-classes .node circle,#restaurant-classes .node ellipse,#restaurant-classes .node polygon,#restaurant-classes .node path{fill:#eaf2ed;stroke:#44686c;stroke-width:1;}#restaurant-classes .divider{stroke:#44686c;stroke-width:1;}#restaurant-classes g.clickable{cursor:pointer;}#restaurant-classes g.classGroup rect{fill:#eaf2ed;stroke:#44686c;}#restaurant-classes g.classGroup line{stroke:#44686c;stroke-width:1;}#restaurant-classes .classLabel .box{stroke:none;stroke-width:0;fill:#eaf2ed;opacity:0.5;}#restaurant-classes .classLabel .label{fill:#44686c;font-size:10px;}#restaurant-classes .relation{stroke:#45646b;stroke-width:1;fill:none;}#restaurant-classes .dashed-line{stroke-dasharray:3;}#restaurant-classes .dotted-line{stroke-dasharray:1 2;}#restaurant-classes [id$="-compositionStart"],#restaurant-classes .composition{fill:#45646b!important;stroke:#45646b!important;stroke-width:1;}#restaurant-classes [id$="-compositionEnd"],#restaurant-classes .composition{fill:#45646b!important;stroke:#45646b!important;stroke-width:1;}#restaurant-classes [id$="-dependencyStart"],#restaurant-classes .dependency{fill:#45646b!important;stroke:#45646b!important;stroke-width:1;}#restaurant-classes [id$="-dependencyEnd"],#restaurant-classes .dependency{fill:#45646b!important;stroke:#45646b!important;stroke-width:1;}#restaurant-classes [id$="-extensionStart"],#restaurant-classes .extension{fill:transparent!important;stroke:#45646b!important;stroke-width:1;}#restaurant-classes [id$="-extensionEnd"],#restaurant-classes .extension{fill:transparent!important;stroke:#45646b!important;stroke-width:1;}#restaurant-classes [id$="-aggregationStart"],#restaurant-classes .aggregation{fill:transparent!important;stroke:#45646b!important;stroke-width:1;}#restaurant-classes [id$="-aggregationEnd"],#restaurant-classes .aggregation{fill:transparent!important;stroke:#45646b!important;stroke-width:1;}#restaurant-classes [id$="-lollipopStart"],#restaurant-classes .lollipop{fill:#eaf2ed!important;stroke:#45646b!important;stroke-width:1;}#restaurant-classes [id$="-lollipopEnd"],#restaurant-classes .lollipop{fill:#eaf2ed!important;stroke:#45646b!important;stroke-width:1;}#restaurant-classes .edgeTerminals{font-size:11px;line-height:initial;}#restaurant-classes .classTitleText{text-anchor:middle;font-size:18px;fill:#16383c;}#restaurant-classes .edgeLabel[data-look="neo"]{background-color:hsl(22.5, 23.5294117647%, 93.3333333333%);text-align:center;}#restaurant-classes .edgeLabel[data-look="neo"] p{background-color:hsl(22.5, 23.5294117647%, 93.3333333333%);}#restaurant-classes .edgeLabel[data-look="neo"] rect{opacity:0.5;background-color:hsl(22.5, 23.5294117647%, 93.3333333333%);fill:hsl(22.5, 23.5294117647%, 93.3333333333%);}#restaurant-classes .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#restaurant-classes .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#restaurant-classes .node .neo-node{stroke:#44686c;}#restaurant-classes [data-look="neo"].node rect,#restaurant-classes [data-look="neo"].cluster rect,#restaurant-classes [data-look="neo"].node polygon{stroke:url(#restaurant-classes-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#restaurant-classes [data-look="neo"].node path{stroke:url(#restaurant-classes-gradient);stroke-width:1px;}#restaurant-classes [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#restaurant-classes [data-look="neo"].node .neo-line path{stroke:#44686c;filter:none;}#restaurant-classes [data-look="neo"].node circle{stroke:url(#restaurant-classes-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#restaurant-classes [data-look="neo"].node circle .state-start{fill:#000000;}#restaurant-classes [data-look="neo"].icon-shape .icon{fill:url(#restaurant-classes-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#restaurant-classes [data-look="neo"].icon-shape .icon-neo path{stroke:url(#restaurant-classes-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#restaurant-classes :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+<g>
+<defs>
+<marker id="restaurant-classes_class-aggregationStart" class="marker aggregation class" refX="18" refY="7" markerWidth="190" markerHeight="240" orient="auto">
+<path d="M 18,7 L9,13 L1,7 L9,1 Z"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-aggregationEnd" class="marker aggregation class" refX="1" refY="7" markerWidth="20" markerHeight="28" orient="auto">
+<path d="M 18,7 L9,13 L1,7 L9,1 Z"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-aggregationStart-margin" class="marker aggregation class" refX="15" refY="7" markerWidth="190" markerHeight="240" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M 18,7 L9,13 L1,7 L9,1 Z" style="stroke-width: 2;"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-aggregationEnd-margin" class="marker aggregation class" refX="1" refY="7" markerWidth="20" markerHeight="28" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M 18,7 L9,13 L1,7 L9,1 Z" style="stroke-width: 2;"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-extensionStart" class="marker extension class" refX="18" refY="7" markerWidth="20" markerHeight="28" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M 1,7 L18,13 V 1 Z"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-extensionEnd" class="marker extension class" refX="1" refY="7" markerWidth="20" markerHeight="28" orient="auto">
+<path d="M 1,1 V 13 L18,7 Z"/>
+</marker>
+</defs>
+<marker id="restaurant-classes_class-extensionStart-margin" class="marker extension class" refX="18" refY="7" markerWidth="20" markerHeight="28" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 20 14">
+<polygon points="10,7 18,13 18,1" style="stroke-width: 2; stroke-dasharray: 0;"/>
+</marker>
+<defs>
+<marker id="restaurant-classes_class-extensionEnd-margin" class="marker extension class" refX="9" refY="7" markerWidth="20" markerHeight="28" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 20 14">
+<polygon points="10,1 10,13 18,7" style="stroke-width: 2; stroke-dasharray: 0;"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-compositionStart" class="marker composition class" refX="18" refY="7" markerWidth="190" markerHeight="240" orient="auto">
+<path d="M 18,7 L9,13 L1,7 L9,1 Z"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-compositionEnd" class="marker composition class" refX="1" refY="7" markerWidth="20" markerHeight="28" orient="auto">
+<path d="M 18,7 L9,13 L1,7 L9,1 Z"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-compositionStart-margin" class="marker composition class" refX="15" refY="7" markerWidth="190" markerHeight="240" orient="auto" markerUnits="userSpaceOnUse">
+<path viewBox="0 0 15 15" d="M 18,7 L9,13 L1,7 L9,1 Z" style="stroke-width: 0;"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-compositionEnd-margin" class="marker composition class" refX="3.5" refY="7" markerWidth="20" markerHeight="28" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M 18,7 L9,13 L1,7 L9,1 Z" style="stroke-width: 0;"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-dependencyStart" class="marker dependency class" refX="6" refY="7" markerWidth="190" markerHeight="240" orient="auto">
+<path d="M 5,7 L9,13 L1,7 L9,1 Z"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-dependencyEnd" class="marker dependency class" refX="13" refY="7" markerWidth="20" markerHeight="28" orient="auto">
+<path d="M 18,7 L9,13 L14,7 L9,1 Z"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-dependencyStart-margin" class="marker dependency class" refX="4" refY="7" markerWidth="190" markerHeight="240" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M 5,7 L9,13 L1,7 L9,1 Z" style="stroke-width: 0;"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-dependencyEnd-margin" class="marker dependency class" refX="16" refY="7" markerWidth="20" markerHeight="28" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M 18,7 L9,13 L14,7 L9,1 Z" style="stroke-width: 0;"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-lollipopStart" class="marker lollipop class" refX="13" refY="7" markerWidth="190" markerHeight="240" orient="auto">
+<circle fill="transparent" cx="7" cy="7" r="6"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-lollipopEnd" class="marker lollipop class" refX="1" refY="7" markerWidth="190" markerHeight="240" orient="auto">
+<circle fill="transparent" cx="7" cy="7" r="6"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-lollipopStart-margin" class="marker lollipop class" refX="13" refY="7" markerWidth="190" markerHeight="240" orient="auto" markerUnits="userSpaceOnUse">
+<circle fill="transparent" cx="7" cy="7" r="6" stroke-width="2"/>
+</marker>
+</defs>
+<defs>
+<marker id="restaurant-classes_class-lollipopEnd-margin" class="marker lollipop class" refX="1" refY="7" markerWidth="190" markerHeight="240" orient="auto" markerUnits="userSpaceOnUse">
+<circle fill="transparent" cx="7" cy="7" r="6" stroke-width="2"/>
+</marker>
+</defs>
+<g class="root">
+<g class="clusters"/>
+<g class="edgePaths">
+<path d="M1314.279,106.112L1207.652,122.51C1101.024,138.908,887.77,171.704,781.142,197.852C674.515,224,674.515,243.5,674.515,253.25L674.515,263" id="restaurant-classes-id_ShopApp_PageDeck_1" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_ShopApp_PageDeck_1" data-points="W3sieCI6MTMxNC4yNzkyOTY4NzUsInkiOjEwNi4xMTIxOTI1NTc4NDkzOH0seyJ4Ijo2NzQuNTE0NjQ4NDM3NSwieSI6MjA0LjV9LHsieCI6Njc0LjUxNDY0ODQzNzUsInkiOjI2OX1d" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1314.279,111.011L1234.072,126.592C1153.864,142.174,993.449,173.337,913.242,198.668C833.034,224,833.034,243.5,833.034,253.25L833.034,263" id="restaurant-classes-id_ShopApp_AppSettings_2" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_ShopApp_AppSettings_2" data-points="W3sieCI6MTMxNC4yNzkyOTY4NzUsInkiOjExMS4wMTA5ODEzOTM2NTE5NX0seyJ4Ijo4MzMuMDM0MTc5Njg3NSwieSI6MjA0LjV9LHsieCI6ODMzLjAzNDE3OTY4NzUsInkiOjI2OX1d" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1421.223,350L1415.184,360.75C1409.145,371.5,1397.066,393,1405.636,425.668C1414.205,458.336,1443.422,502.172,1458.031,524.089L1472.64,546.007" id="restaurant-classes-id_RestaurantMenu_ShopTheme_3" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_RestaurantMenu_ShopTheme_3" data-points="W3sieCI6MTQyMS4yMjI3Mzk5NTUzNTcyLCJ5IjozNTB9LHsieCI6MTM4NC45ODgyODEyNSwieSI6NDE0LjV9LHsieCI6MTQ3NS45NjcxOTQxMjA3NjI4LCJ5Ijo1NTF9XQ==" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1648.904,377L1645.09,383.25C1641.276,389.5,1633.648,402,1614.588,430.179C1595.528,458.358,1565.036,502.216,1549.79,524.145L1534.544,546.074" id="restaurant-classes-id_EntreeBuilder_ShopTheme_4" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_EntreeBuilder_ShopTheme_4" data-points="W3sieCI6MTY0OC45MDM4MDg1OTM3NSwieSI6Mzc3fSx7IngiOjE2MjYuMDIwNTA3ODEyNSwieSI6NDE0LjV9LHsieCI6MTUzMS4xMTg2MzU3OTE4NDMyLCJ5Ijo1NTF9XQ==" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1314.279,119.87L1261.544,133.975C1208.81,148.08,1103.34,176.29,1050.605,207.895C997.87,239.5,997.87,274.5,997.87,309.5C997.87,344.5,997.87,379.5,997.87,418.75C997.87,458,997.87,501.5,997.87,523.25L997.87,545" id="restaurant-classes-id_ShopApp_CityHome_5" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_ShopApp_CityHome_5" data-points="W3sieCI6MTMxNC4yNzkyOTY4NzUsInkiOjExOS44NzA0ODg0NDM1ODQyfSx7IngiOjk5Ny44NzAxMTcxODc1LCJ5IjoyMDQuNX0seyJ4Ijo5OTcuODcwMTE3MTg3NSwieSI6MzA5LjV9LHsieCI6OTk3Ljg3MDExNzE4NzUsInkiOjQxNC41fSx7IngiOjk5Ny44NzAxMTcxODc1LCJ5Ijo1NTF9XQ==" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1441.196,167L1441.659,173.25C1442.122,179.5,1443.048,192,1443.511,208C1443.975,224,1443.975,243.5,1443.975,253.25L1443.975,263" id="restaurant-classes-id_ShopApp_RestaurantMenu_6" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_ShopApp_RestaurantMenu_6" data-points="W3sieCI6MTQ0MS4xOTU3ODgyNjEyMTgsInkiOjE2N30seyJ4IjoxNDQzLjk3NDYwOTM3NSwieSI6MjA0LjV9LHsieCI6MTQ0My45NzQ2MDkzNzUsInkiOjI2OX1d" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1556.33,143.075L1578.624,153.313C1600.918,163.55,1645.506,184.025,1667.8,199.513C1690.094,215,1690.094,225.5,1690.094,230.75L1690.094,236" id="restaurant-classes-id_ShopApp_EntreeBuilder_7" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_ShopApp_EntreeBuilder_7" data-points="W3sieCI6MTU1Ni4zMzAwNzgxMjUsInkiOjE0My4wNzUyNjkwNjQ0ODM0OH0seyJ4IjoxNjkwLjA5Mzc1LCJ5IjoyMDQuNX0seyJ4IjoxNjkwLjA5Mzc1LCJ5IjoyNDJ9XQ==" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1556.33,108.779L1647.069,124.732C1737.808,140.686,1919.286,172.593,2010.025,206.046C2100.764,239.5,2100.764,274.5,2100.764,309.5C2100.764,344.5,2100.764,379.5,2103.388,402.352C2106.012,425.204,2111.261,435.909,2113.886,441.261L2116.51,446.613" id="restaurant-classes-id_ShopApp_Order_8" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_ShopApp_Order_8" data-points="W3sieCI6MTU1Ni4zMzAwNzgxMjUsInkiOjEwOC43Nzg1MDI1NjA3OTEyOH0seyJ4IjoyMTAwLjc2MzY3MTg3NSwieSI6MjA0LjV9LHsieCI6MjEwMC43NjM2NzE4NzUsInkiOjMwOS41fSx7IngiOjIxMDAuNzYzNjcxODc1LCJ5Ijo0MTQuNX0seyJ4IjoyMTE5LjE1MTU5ODkxNDE5NSwieSI6NDUyfV0=" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1556.33,103.93L1679.795,120.692C1803.26,137.454,2050.189,170.977,2173.654,194.238C2297.119,217.5,2297.119,230.5,2297.119,237L2297.119,243.5" id="restaurant-classes-id_ShopApp_ReceiptWriter_9" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_ShopApp_ReceiptWriter_9" data-points="W3sieCI6MTU1Ni4zMzAwNzgxMjUsInkiOjEwMy45MzA0MTY4Mzk0NzE1OX0seyJ4IjoyMjk3LjExOTE0MDYyNSwieSI6MjA0LjV9LHsieCI6MjI5Ny4xMTkxNDA2MjUsInkiOjI0OS41fV0=" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M2297.119,369.5L2297.119,377C2297.119,384.5,2297.119,399.5,2293.777,412.4C2290.434,425.299,2283.749,436.099,2280.407,441.499L2277.064,446.898" id="restaurant-classes-id_ReceiptWriter_Order_10" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_ReceiptWriter_Order_10" data-points="W3sieCI6MjI5Ny4xMTkxNDA2MjUsInkiOjM2OS41fSx7IngiOjIyOTcuMTE5MTQwNjI1LCJ5Ijo0MTQuNX0seyJ4IjoyMjczLjkwNjMzMjc1OTUzNCwieSI6NDUyfV0=" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M997.87,632L997.87,654.75C997.87,677.5,997.87,723,997.87,751C997.87,779,997.87,789.5,997.87,794.75L997.87,800" id="restaurant-classes-id_CityHome_Restaurant_11" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_CityHome_Restaurant_11" data-points="W3sieCI6OTk3Ljg3MDExNzE4NzUsInkiOjYzMn0seyJ4Ijo5OTcuODcwMTE3MTg3NSwieSI6NzY4LjV9LHsieCI6OTk3Ljg3MDExNzE4NzUsInkiOjgwNn1d" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1468.689,350L1475.248,360.75C1481.808,371.5,1494.928,393,1593.382,427.687C1691.836,462.374,1875.624,510.247,1967.518,534.184L2059.412,558.121" id="restaurant-classes-id_RestaurantMenu_Order_12" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_RestaurantMenu_Order_12" data-points="W3sieCI6MTQ2OC42ODg1NzQyMTg3NSwieSI6MzUwfSx7IngiOjE1MDguMDQ3ODUxNTYyNSwieSI6NDE0LjV9LHsieCI6MjA2NS4yMTg3NSwieSI6NTU5LjYzMzU2NDIzNzYyMDZ9XQ==" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1713.304,377L1715.454,383.25C1717.603,389.5,1721.901,402,1724.05,437.75C1726.199,473.5,1726.199,532.5,1726.199,591.5C1726.199,650.5,1726.199,709.5,1726.199,764.25C1726.199,819,1726.199,869.5,1726.199,921.467C1726.199,973.433,1726.199,1026.867,1726.199,1075.05C1726.199,1123.233,1726.199,1166.167,1726.199,1207.633C1726.199,1249.1,1726.199,1289.1,1711.453,1319.246C1696.707,1349.391,1667.214,1369.683,1652.468,1379.828L1637.721,1389.974" id="restaurant-classes-id_EntreeBuilder_Signature_13" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_EntreeBuilder_Signature_13" data-points="W3sieCI6MTcxMy4zMDQ0MDg0ODIxNDMsInkiOjM3N30seyJ4IjoxNzI2LjE5OTIxODc1LCJ5Ijo0MTQuNX0seyJ4IjoxNzI2LjE5OTIxODc1LCJ5Ijo1OTEuNX0seyJ4IjoxNzI2LjE5OTIxODc1LCJ5Ijo3NjguNX0seyJ4IjoxNzI2LjE5OTIxODc1LCJ5Ijo5MjB9LHsieCI6MTcyNi4xOTkyMTg3NSwieSI6MTA4MC4yOTk5OTkyMzcwNjA1fSx7IngiOjE3MjYuMTk5MjE4NzUsInkiOjEyMDkuMDk5OTk4NDc0MTIxfSx7IngiOjE3MjYuMTk5MjE4NzUsInkiOjEzMjkuMDk5OTk4NDc0MTIxfSx7IngiOjE2MzIuNzc4MTgyMTU3MTk4NywieSI6MTM5My4zNzV9XQ==" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M2065.219,652.426L2026.374,671.772C1987.529,691.118,1909.84,729.809,1757.546,769.756C1605.251,809.703,1378.352,850.907,1264.903,871.509L1151.453,892.11" id="restaurant-classes-id_Order_Restaurant_14" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Order_Restaurant_14" data-points="W3sieCI6MjA2NS4yMTg3NSwieSI6NjUyLjQyNjI3Nzg0MTU4NjZ9LHsieCI6MTgzMi4xNTAzOTA2MjUsInkiOjc2OC41fSx7IngiOjExNDUuNTQ5ODA0Njg3NSwieSI6ODkzLjE4MjMwNjUxMTg1ODJ9XQ==" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M2187.555,731L2187.555,737.25C2187.555,743.5,2187.555,756,2187.555,787.5C2187.555,819,2187.555,869.5,2187.555,921.467C2187.555,973.433,2187.555,1026.867,2187.555,1060.3C2187.555,1093.733,2187.555,1107.167,2187.555,1113.883L2187.555,1120.6" id="restaurant-classes-id_Order_MenuItem_15" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Order_MenuItem_15" data-points="W3sieCI6MjE4Ny41NTQ2ODc1LCJ5Ijo3MzF9LHsieCI6MjE4Ny41NTQ2ODc1LCJ5Ijo3NjguNX0seyJ4IjoyMTg3LjU1NDY4NzUsInkiOjkyMH0seyJ4IjoyMTg3LjU1NDY4NzUsInkiOjEwODAuMjk5OTk5MjM3MDYwNX0seyJ4IjoyMTg3LjU1NDY4NzUsInkiOjExMjYuNTk5OTk4NDc0MTIxfV0=" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M850.19,961.973L780.802,981.694C711.413,1001.415,572.636,1040.858,503.248,1067.295C433.859,1093.733,433.859,1107.167,433.859,1113.883L433.859,1120.6" id="restaurant-classes-id_Restaurant_SignatureFactory_16" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Restaurant_SignatureFactory_16" data-points="W3sieCI6ODUwLjE5MDQyOTY4NzUsInkiOjk2MS45NzI3MDAyMDM4MzY3fSx7IngiOjQzMy44NTkzNzUsInkiOjEwODAuMjk5OTk5MjM3MDYwNX0seyJ4Ijo0MzMuODU5Mzc1LCJ5IjoxMTI2LjU5OTk5ODQ3NDEyMX1d" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1145.55,1013.798L1163,1024.882C1180.451,1035.965,1215.353,1058.133,1232.803,1090.683C1250.254,1123.233,1250.254,1166.167,1250.254,1207.633C1250.254,1249.1,1250.254,1289.1,1222.796,1321.531C1195.338,1353.961,1140.421,1378.823,1112.963,1391.254L1085.505,1403.684" id="restaurant-classes-id_Restaurant_Menu_17" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Restaurant_Menu_17" data-points="W3sieCI6MTE0NS41NDk4MDQ2ODc1LCJ5IjoxMDEzLjc5NzgzODEzMTgxODN9LHsieCI6MTI1MC4yNTM5MDYyNSwieSI6MTA4MC4yOTk5OTkyMzcwNjA1fSx7IngiOjEyNTAuMjUzOTA2MjUsInkiOjEyMDkuMDk5OTk4NDc0MTIxfSx7IngiOjEyNTAuMjUzOTA2MjUsInkiOjEzMjkuMDk5OTk4NDc0MTIxfSx7IngiOjEwODAuMDM5MDYyNSwieSI6MTQwNi4xNTg3OTAxMDI2Njg1fV0=" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1145.55,970.318L1199.349,988.648C1253.147,1006.978,1360.745,1043.639,1414.544,1083.436C1468.343,1123.233,1468.343,1166.167,1468.343,1207.633C1468.343,1249.1,1468.343,1289.1,1467.583,1318.816C1466.823,1348.531,1465.303,1367.962,1464.543,1377.678L1463.783,1387.393" id="restaurant-classes-id_Restaurant_Signature_18" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Restaurant_Signature_18" data-points="W3sieCI6MTE0NS41NDk4MDQ2ODc1LCJ5Ijo5NzAuMzE3NTk3NTg4NDk4Mn0seyJ4IjoxNDY4LjM0Mjc3MzQzNzUsInkiOjEwODAuMjk5OTk5MjM3MDYwNX0seyJ4IjoxNDY4LjM0Mjc3MzQzNzUsInkiOjEyMDkuMDk5OTk4NDc0MTIxfSx7IngiOjE0NjguMzQyNzczNDM3NSwieSI6MTMyOS4wOTk5OTg0NzQxMjF9LHsieCI6MTQ2My4zMTQ5MjgzOTYyNjQ4LCJ5IjoxMzkzLjM3NX1d" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M206.237,1297.867L192.889,1303.073C179.541,1308.278,152.845,1318.689,139.497,1348.395C126.148,1378.1,126.148,1427.1,126.148,1451.6L126.148,1476.1" id="restaurant-classes-id_SignatureFactory_KrustyKrabSignatureFactory_19" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_SignatureFactory_KrustyKrabSignatureFactory_19" data-points="W3sieCI6MjIyLjMwODEwNTQ2ODc1LCJ5IjoxMjkxLjU5OTk5ODQ3NDEyMX0seyJ4IjoxMjYuMTQ4NDM3NSwieSI6MTMyOS4wOTk5OTg0NzQxMjF9LHsieCI6MTI2LjE0ODQzNzUsInkiOjE0NzYuMDk5OTk4NDc0MTIxfV0=" data-look="classic" marker-start="url(#restaurant-classes_class-extensionStart)"/>
+<path d="M420.874,1308.705L420.431,1312.104C419.987,1315.503,419.101,1322.302,418.658,1350.201C418.215,1378.1,418.215,1427.1,418.215,1451.6L418.215,1476.1" id="restaurant-classes-id_SignatureFactory_ChumBucketSignatureFactory_20" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_SignatureFactory_ChumBucketSignatureFactory_20" data-points="W3sieCI6NDIzLjEwMzc1OTc2NTYyNSwieSI6MTI5MS41OTk5OTg0NzQxMjF9LHsieCI6NDE4LjIxNDg0Mzc1LCJ5IjoxMzI5LjA5OTk5ODQ3NDEyMX0seyJ4Ijo0MTguMjE0ODQzNzUsInkiOjE0NzYuMDk5OTk4NDc0MTIxfV0=" data-look="classic" marker-start="url(#restaurant-classes_class-extensionStart)"/>
+<path d="M657.869,1291.6L674.839,1297.85C691.81,1304.1,725.751,1316.6,803.48,1339.266C881.21,1361.932,1002.728,1394.763,1063.488,1411.179L1124.247,1427.595" id="restaurant-classes-id_SignatureFactory_Signature_21" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_SignatureFactory_Signature_21" data-points="W3sieCI6NjU3Ljg2ODg5NjQ4NDM3NSwieSI6MTI5MS41OTk5OTg0NzQxMjF9LHsieCI6NzU5LjY5MTQwNjI1LCJ5IjoxMzI5LjA5OTk5ODQ3NDEyMX0seyJ4IjoxMTMwLjAzOTA2MjUsInkiOjE0MjkuMTYwMTU1NTE1NjYxfV0=" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M676.705,1272.685L712.615,1282.088C748.525,1291.49,820.344,1310.295,854.672,1324.989C888.999,1339.684,885.833,1350.268,884.25,1355.56L882.668,1360.852" id="restaurant-classes-id_SignatureFactory_Menu_22" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_SignatureFactory_Menu_22" data-points="W3sieCI6Njc2LjcwNTA3ODEyNSwieSI6MTI3Mi42ODUzOTMwMTU4MjU0fSx7IngiOjg5Mi4xNjQwNjI1LCJ5IjoxMzI5LjA5OTk5ODQ3NDEyMX0seyJ4Ijo4ODAuOTQ4NDM3NSwieSI6MTM2Ni41OTk5OTg0NzQxMjF9XQ==" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1250.736,1639.825L1233.093,1650.537C1215.451,1661.25,1180.166,1682.675,1257.837,1716.465C1335.508,1750.255,1526.136,1796.41,1621.449,1819.487L1716.763,1842.564" id="restaurant-classes-id_Signature_Entree_23" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Signature_Entree_23" data-points="W3sieCI6MTI1MC43MzU3NjExMDY3Mjk2LCJ5IjoxNjM5LjgyNDk5Njk0ODI0MjJ9LHsieCI6MTE0NC44ODA4NTkzNzUsInkiOjE3MDQuMDk5OTk4NDc0MTIxfSx7IngiOjE3MjIuNTk0NzI2NTYyNSwieSI6MTg0My45NzYxNzcxNjQ5MjczfV0=" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1748.104,1741.6L1742.595,1735.35C1737.087,1729.1,1726.07,1716.6,1706.441,1700.22C1686.812,1683.841,1658.57,1663.582,1644.45,1653.452L1630.329,1643.322" id="restaurant-classes-id_Entree_Signature_24" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Entree_Signature_24" data-points="W3sieCI6MTc0OC4xMDM2NzQyMTIwNzI3LCJ5IjoxNzQxLjU5OTk5ODQ3NDEyMX0seyJ4IjoxNzE1LjA1MzcxMDkzNzUsInkiOjE3MDQuMDk5OTk4NDc0MTIxfSx7IngiOjE2MjUuNDUzMzU0NTEzNTI2LCJ5IjoxNjM5LjgyNDk5Njk0ODI0MjJ9XQ==" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M2074.5,1274.803L2058.928,1283.852C2043.357,1292.902,2012.213,1311.001,1996.642,1351.3C1981.07,1391.6,1981.07,1454.1,1981.07,1516.6C1981.07,1579.1,1981.07,1641.6,1977.105,1679.1C1973.14,1716.6,1965.21,1729.1,1961.244,1735.35L1957.279,1741.6" id="restaurant-classes-id_MenuItem_Entree_25" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_MenuItem_Entree_25" data-points="W3sieCI6MjA4OS40MTQwNjI1LCJ5IjoxMjY2LjEzNTE4NTc2MTI5NDd9LHsieCI6MTk4MS4wNzAzMTI1LCJ5IjoxMzI5LjA5OTk5ODQ3NDEyMX0seyJ4IjoxOTgxLjA3MDMxMjUsInkiOjE1MTYuNTk5OTk4NDc0MTIxfSx7IngiOjE5ODEuMDcwMzEyNSwieSI6MTcwNC4wOTk5OTg0NzQxMjF9LHsieCI6MTk1Ny4yNzkxMjE1OTQ1NTEzLCJ5IjoxNzQxLjU5OTk5ODQ3NDEyMX1d" data-look="classic" marker-start="url(#restaurant-classes_class-extensionStart)"/>
+<path d="M2171.827,1308.639L2171.288,1312.049C2170.749,1315.459,2169.671,1322.28,2169.133,1344.94C2168.594,1367.6,2168.594,1406.1,2168.594,1425.35L2168.594,1444.6" id="restaurant-classes-id_MenuItem_Combo_26" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_MenuItem_Combo_26" data-points="W3sieCI6MjE3NC41MTkwNDI5Njg3NSwieSI6MTI5MS41OTk5OTg0NzQxMjF9LHsieCI6MjE2OC41OTM3NSwieSI6MTMyOS4wOTk5OTg0NzQxMjF9LHsieCI6MjE2OC41OTM3NSwieSI6MTQ0NC41OTk5OTg0NzQxMjF9XQ==" data-look="classic" marker-start="url(#restaurant-classes_class-extensionStart)"/>
+<path d="M2129.393,1604.35L2121.966,1620.975C2114.54,1637.6,2099.686,1670.85,2080.93,1696.718C2062.175,1722.586,2039.518,1741.071,2028.189,1750.314L2016.86,1759.557" id="restaurant-classes-id_Combo_Entree_27" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Combo_Entree_27" data-points="W3sieCI6MjEzNi40MjkyNSwieSI6MTU4OC41OTk5OTg0NzQxMjF9LHsieCI6MjA4NC44MzIwMzEyNSwieSI6MTcwNC4wOTk5OTg0NzQxMjF9LHsieCI6MjAxNi44NjAzNTE1NjI1LCJ5IjoxNzU5LjU1NjkwNTMxODk5NTZ9XQ==" data-look="classic" marker-start="url(#restaurant-classes_class-compositionStart)"/>
+<path d="M2173.352,1605.826L2174.226,1622.205C2175.1,1638.584,2176.847,1671.342,2198.978,1706.306C2221.11,1741.27,2263.627,1778.44,2284.885,1797.025L2306.144,1815.61" id="restaurant-classes-id_Combo_Side_28" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Combo_Side_28" data-points="W3sieCI6MjE3Mi40MzM3NSwieSI6MTU4OC41OTk5OTg0NzQxMjF9LHsieCI6MjE3OC41OTM3NSwieSI6MTcwNC4wOTk5OTg0NzQxMjF9LHsieCI6MjMwNi4xNDM1NTQ2ODc1LCJ5IjoxODE1LjYwOTUxMzgwNTE4NzZ9XQ==" data-look="classic" marker-start="url(#restaurant-classes_class-compositionStart)"/>
+<path d="M2182.839,1605.633L2185.465,1622.044C2188.091,1638.456,2193.342,1671.278,2194.509,1703.689C2195.676,1736.1,2192.759,1768.1,2191.3,1784.1L2189.841,1800.1" id="restaurant-classes-id_Combo_Drink_29" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Combo_Drink_29" data-points="W3sieCI6MjE4MC4xMTM3NSwieSI6MTU4OC41OTk5OTg0NzQxMjF9LHsieCI6MjE5OC41OTM3NSwieSI6MTcwNC4wOTk5OTg0NzQxMjF9LHsieCI6MjE4OS44NDEwNzkwNTk4MjksInkiOjE4MDAuMDk5OTk4NDc0MTIxfV0=" data-look="classic" marker-start="url(#restaurant-classes_class-compositionStart)"/>
+<path d="M2300.125,1282.846L2311.892,1290.555C2323.659,1298.264,2347.194,1313.682,2358.961,1352.641C2370.729,1391.6,2370.729,1454.1,2370.729,1516.6C2370.729,1579.1,2370.729,1641.6,2351.631,1690.665C2332.534,1739.73,2294.339,1775.359,2275.241,1793.174L2256.144,1810.989" id="restaurant-classes-id_MenuItem_Drink_30" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_MenuItem_Drink_30" data-points="W3sieCI6MjI4NS42OTUzMTI1LCJ5IjoxMjczLjM5MzQzNTU5MDkzMDd9LHsieCI6MjM3MC43Mjg1MTU2MjUsInkiOjEzMjkuMDk5OTk4NDc0MTIxfSx7IngiOjIzNzAuNzI4NTE1NjI1LCJ5IjoxNTE2LjU5OTk5ODQ3NDEyMX0seyJ4IjoyMzcwLjcyODUxNTYyNSwieSI6MTcwNC4wOTk5OTg0NzQxMjF9LHsieCI6MjI1Ni4xNDM1NTQ2ODc1LCJ5IjoxODEwLjk4OTEwMTA0ODIwNTh9XQ==" data-look="classic" marker-start="url(#restaurant-classes_class-extensionStart)"/>
+<path d="M2301.647,1256.06L2331.223,1268.233C2360.798,1280.407,2419.95,1304.753,2449.526,1348.177C2479.102,1391.6,2479.102,1454.1,2479.102,1516.6C2479.102,1579.1,2479.102,1641.6,2468.869,1690.85C2458.637,1740.1,2438.173,1776.1,2427.941,1794.1L2417.709,1812.1" id="restaurant-classes-id_MenuItem_Side_31" class="edge-thickness-normal edge-pattern-dashed relation" style=";;;" data-edge="true" data-et="edge" data-id="id_MenuItem_Side_31" data-points="W3sieCI6MjI4NS42OTUzMTI1LCJ5IjoxMjQ5LjQ5NDQ0NjE5MzcyMDN9LHsieCI6MjQ3OS4xMDE1NjI1LCJ5IjoxMzI5LjA5OTk5ODQ3NDEyMX0seyJ4IjoyNDc5LjEwMTU2MjUsInkiOjE1MTYuNTk5OTk4NDc0MTIxfSx7IngiOjI0NzkuMTAxNTYyNSwieSI6MTcwNC4wOTk5OTg0NzQxMjF9LHsieCI6MjQxNy43MDkxMzQ2MTUzODQ4LCJ5IjoxODEyLjA5OTk5ODQ3NDEyMX1d" data-look="classic" marker-start="url(#restaurant-classes_class-extensionStart)"/>
+<path d="M836.086,1666.6L836.086,1672.85C836.086,1679.1,836.086,1691.6,836.086,1727.1C836.086,1762.6,836.086,1821.1,836.086,1879.6C836.086,1938.1,836.086,1996.6,879.383,2041.286C922.68,2085.972,1009.274,2116.844,1052.571,2132.281L1095.868,2147.717" id="restaurant-classes-id_Menu_Topping_32" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Menu_Topping_32" data-points="W3sieCI6ODM2LjA4NTkzNzUsInkiOjE2NjYuNTk5OTk4NDc0MTIxfSx7IngiOjgzNi4wODU5Mzc1LCJ5IjoxNzA0LjA5OTk5ODQ3NDEyMX0seyJ4Ijo4MzYuMDg1OTM3NSwieSI6MTg3OS41OTk5OTg0NzQxMjF9LHsieCI6ODM2LjA4NTkzNzUsInkiOjIwNTUuMDk5OTk4NDc0MTIxfSx7IngiOjExMDEuNTE5NTMxMjUsInkiOjIxNDkuNzMxNjExNTEzMTY0fV0=" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1453.676,1639.825L1453.676,1650.537C1453.676,1661.25,1453.676,1682.675,1453.676,1722.637C1453.676,1762.6,1453.676,1821.1,1453.676,1879.6C1453.676,1938.1,1453.676,1996.6,1428.009,2038.796C1402.343,2080.992,1351.01,2106.883,1325.344,2119.829L1299.677,2132.775" id="restaurant-classes-id_Signature_Topping_33" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Signature_Topping_33" data-points="W3sieCI6MTQ1My42NzU3ODEyNSwieSI6MTYzOS44MjQ5OTY5NDgyNDIyfSx7IngiOjE0NTMuNjc1NzgxMjUsInkiOjE3MDQuMDk5OTk4NDc0MTIxfSx7IngiOjE0NTMuNjc1NzgxMjUsInkiOjE4NzkuNTk5OTk4NDc0MTIxfSx7IngiOjE0NTMuNjc1NzgxMjUsInkiOjIwNTUuMDk5OTk4NDc0MTIxfSx7IngiOjEyOTQuMzIwMzEyNSwieSI6MjEzNS40NzY4Njg1MDU1MDh9XQ==" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1762.568,2017.6L1757.714,2023.85C1752.861,2030.1,1743.155,2042.6,1666.086,2066.246C1589.017,2089.891,1444.585,2124.682,1372.369,2142.078L1300.153,2159.474" id="restaurant-classes-id_Entree_Topping_34" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Entree_Topping_34" data-points="W3sieCI6MTc2Mi41Njc3NTAwNjY3NzM0LCJ5IjoyMDE3LjU5OTk5ODQ3NDEyMX0seyJ4IjoxNzMzLjQ0ODI0MjE4NzUsInkiOjIwNTUuMDk5OTk4NDc0MTIxfSx7IngiOjEyOTQuMzIwMzEyNSwieSI6MjE2MC44Nzg3MjM0ODQ2NTIzfV0=" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1197.92,2263.6L1197.92,2271.85C1197.92,2280.1,1197.92,2296.6,1197.92,2310.1C1197.92,2323.6,1197.92,2334.1,1197.92,2339.35L1197.92,2344.6" id="restaurant-classes-id_Topping_Category_35" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Topping_Category_35" data-points="W3sieCI6MTE5Ny45MTk5MjE4NzUsInkiOjIyNjMuNTk5OTk4NDc0MTIxfSx7IngiOjExOTcuOTE5OTIxODc1LCJ5IjoyMzEzLjA5OTk5ODQ3NDEyMX0seyJ4IjoxMTk3LjkxOTkyMTg3NSwieSI6MjM1MC41OTk5OTg0NzQxMjF9XQ==" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M1954.443,2017.6L1958.28,2023.85C1962.117,2030.1,1969.79,2042.6,1990.704,2061.259C2011.617,2079.918,2045.77,2104.735,2062.846,2117.144L2079.923,2129.553" id="restaurant-classes-id_Entree_Size_36" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Entree_Size_36" data-points="W3sieCI6MTk1NC40NDMyODQyNTQ4MDc2LCJ5IjoyMDE3LjU5OTk5ODQ3NDEyMX0seyJ4IjoxOTc3LjQ2Mzg2NzE4NzUsInkiOjIwNTUuMDk5OTk4NDc0MTIxfSx7IngiOjIwODQuNzc2MzY3MTg3NSwieSI6MjEzMy4wODAxOTQ3NTEwMjEzfV0=" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+<path d="M2182.593,1959.1L2182.593,1975.1C2182.593,1991.1,2182.593,2023.1,2181.465,2044.372C2180.336,2065.644,2178.08,2076.189,2176.952,2081.461L2175.823,2086.733" id="restaurant-classes-id_Drink_Size_37" class="edge-thickness-normal edge-pattern-solid relation" style=";;;" data-edge="true" data-et="edge" data-id="id_Drink_Size_37" data-points="W3sieCI6MjE4Mi41OTI3NzM0Mzc1LCJ5IjoxOTU5LjA5OTk5ODQ3NDEyMX0seyJ4IjoyMTgyLjU5Mjc3MzQzNzUsInkiOjIwNTUuMDk5OTk4NDc0MTIxfSx7IngiOjIxNzQuNTY3OTI3ODcwNjM5MywieSI6MjA5Mi41OTk5OTg0NzQxMjF9XQ==" data-look="classic" marker-end="url(#restaurant-classes_class-dependencyEnd)"/>
+</g>
+<g class="edgeLabels">
+<g class="edgeLabel" transform="translate(674.5146484375, 204.5)">
+<g class="label" data-id="id_ShopApp_PageDeck_1" transform="translate(-0.10546875, -9.5)">
+<g>
+<rect class="background" style="" x="-59.9765625" y="-3" width="120.1640625" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">switches</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> screens</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(833.0341796875, 204.5)">
+<g class="label" data-id="id_ShopApp_AppSettings_2" transform="translate(-0.10546875, -9.5)">
+<g>
+<rect class="background" style="" x="-64.1875" y="-3" width="128.5859375" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">saves</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> preferences</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(1384.98828125, 414.5)">
+<g class="label" data-id="id_RestaurantMenu_ShopTheme_3" transform="translate(-0.1015625, -9.5)">
+<g>
+<rect class="background" style="" x="-52.109375" y="-3" width="104.421875" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">styles</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> controls</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(1591.1083, 464.7152)">
+<g class="label" data-id="id_EntreeBuilder_ShopTheme_4" transform="translate(-0.1015625, -9.5)">
+<g>
+<rect class="background" style="" x="-52.109375" y="-3" width="104.421875" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">styles</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> controls</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(997.8701171875, 309.5)">
+<g class="label" data-id="id_ShopApp_CityHome_5" transform="translate(-0.10546875, -9.5)">
+<g>
+<rect class="background" style="" x="-70.578125" y="-3" width="141.3671875" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">displays</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> storefronts</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(1443.974609375, 204.5)">
+<g class="label" data-id="id_ShopApp_RestaurantMenu_6" transform="translate(-0.28515625, -9.5)">
+<g>
+<rect class="background" style="" x="-83.296875" y="-3" width="167.1640625" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">displays</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> menu</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> cart</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(1690.09375, 204.5)">
+<g class="label" data-id="id_ShopApp_EntreeBuilder_7" transform="translate(0, -9.5)">
+<g>
+<rect class="background" style="" x="-87.25" y="-3" width="174.5" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">opens</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> for</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> customization</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(2100.763671875, 309.5)">
+<g class="label" data-id="id_ShopApp_Order_8" transform="translate(-0.1015625, -9.5)">
+<g>
+<rect class="background" style="" x="-33.8515625" y="-3" width="67.90625" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">manages</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(2297.119140625, 204.5)">
+<g class="label" data-id="id_ShopApp_ReceiptWriter_9" transform="translate(0, -9.5)">
+<g>
+<rect class="background" style="" x="-67.8046875" y="-3" width="135.609375" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">saves</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> receipts</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> with</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(2297.119140625, 414.5)">
+<g class="label" data-id="id_ReceiptWriter_Order_10" transform="translate(-0.10546875, -9.5)">
+<g>
+<rect class="background" style="" x="-20.875" y="-3" width="41.9609375" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">saves</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(997.8701171875, 768.5)">
+<g class="label" data-id="id_CityHome_Restaurant_11" transform="translate(0, -9.5)">
+<g>
+<rect class="background" style="" x="-53.2421875" y="-3" width="106.484375" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">offers</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> a</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> choice</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(1750.07299, 477.54344)">
+<g class="label" data-id="id_RestaurantMenu_Order_12" transform="translate(-0.28515625, -9.5)">
+<g>
+<rect class="background" style="" x="-45.4765625" y="-3" width="91.5234375" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">displays</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> cart</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(1726.19921875, 920)">
+<g class="label" data-id="id_EntreeBuilder_Signature_13" transform="translate(0, -9.5)">
+<g>
+<rect class="background" style="" x="-64.71875" y="-3" width="129.4375" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">customizes</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> recipe</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(1616.94161, 807.58055)">
+<g class="label" data-id="id_Order_Restaurant_14" transform="translate(-0.28515625, -9.5)">
+<g>
+<rect class="background" style="" x="-34.28125" y="-3" width="69.1328125" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">placed</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> at</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(2187.5546875, 920)">
+<g class="label" data-id="id_Order_MenuItem_15" transform="translate(-0.1015625, -9.5)">
+<g>
+<rect class="background" style="" x="-31.5546875" y="-3" width="63.3125" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">contains</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(433.859375, 1080.2999992370605)">
+<g class="label" data-id="id_Restaurant_SignatureFactory_16" transform="translate(-0.10546875, -18.299999237060547)">
+<g>
+<rect class="background" style="" x="-99.59375" y="-3" width="199.3984375" height="42.599998474121094"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">selects</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> factory</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> requests</tspan>
+</tspan>
+<tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">recipes</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(1250.25390625, 1209.099998474121)">
+<g class="label" data-id="id_Restaurant_Menu_17" transform="translate(-0.10546875, -9.5)">
+<g>
+<rect class="background" style="" x="-13.9921875" y="-3" width="28.1953125" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">has</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(1468.3427734375, 1209.099998474121)">
+<g class="label" data-id="id_Restaurant_Signature_18" transform="translate(-0.10546875, -9.5)">
+<g>
+<rect class="background" style="" x="-59.3046875" y="-3" width="118.8203125" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">provides</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> recipes</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="id_SignatureFactory_KrustyKrabSignatureFactory_19" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="id_SignatureFactory_ChumBucketSignatureFactory_20" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g class="edgeLabel" transform="translate(892.48901, 1364.97912)">
+<g class="label" data-id="id_SignatureFactory_Signature_21" transform="translate(-0.10546875, -9.5)">
+<g>
+<rect class="background" style="" x="-54.09375" y="-3" width="108.3984375" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">creates</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> recipes</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(803.36699, 1305.84986)">
+<g class="label" data-id="id_SignatureFactory_Menu_22" transform="translate(0, -9.5)">
+<g>
+<rect class="background" style="" x="-58.2734375" y="-3" width="116.546875" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">receives</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> catalog</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(1373.55627, 1759.46693)">
+<g class="label" data-id="id_Signature_Entree_23" transform="translate(-0.1015625, -9.5)">
+<g>
+<rect class="background" style="" x="-27.0234375" y="-3" width="54.25" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">creates</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(1690.56147, 1686.53044)">
+<g class="label" data-id="id_Entree_Signature_24" transform="translate(0, -9.5)">
+<g>
+<rect class="background" style="" x="-49.2890625" y="-3" width="98.578125" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">retains</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> recipe</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="id_MenuItem_Entree_25" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="id_MenuItem_Combo_26" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="id_Combo_Entree_27" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="id_Combo_Side_28" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="id_Combo_Drink_29" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="id_MenuItem_Drink_30" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="id_MenuItem_Side_31" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g class="edgeLabel" transform="translate(836.0859375, 1879.599998474121)">
+<g class="label" data-id="id_Menu_Topping_32" transform="translate(-0.10546875, -9.5)">
+<g>
+<rect class="background" style="" x="-22.0546875" y="-3" width="44.3203125" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">offers</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(1453.67578125, 1879.599998474121)">
+<g class="label" data-id="id_Signature_Topping_33" transform="translate(-0.1015625, -9.5)">
+<g>
+<rect class="background" style="" x="-74.1484375" y="-3" width="148.5" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">sets</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> default</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> portions</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(1536.96332, 2102.43)">
+<g class="label" data-id="id_Entree_Topping_34" transform="translate(-0.1015625, -9.5)">
+<g>
+<rect class="background" style="" x="-85.9765625" y="-3" width="172.15625" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">stores</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> selected</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> portions</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(1197.919921875, 2313.099998474121)">
+<g class="label" data-id="id_Topping_Category_35" transform="translate(0, -9.5)">
+<g>
+<rect class="background" style="" x="-39.7421875" y="-3" width="79.484375" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">belongs</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> to</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(2013.32187, 2081.15674)">
+<g class="label" data-id="id_Entree_Size_36" transform="translate(-0.10546875, -9.5)">
+<g>
+<rect class="background" style="" x="-17.5" y="-3" width="35.2109375" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">uses</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(2182.5927734375, 2055.099998474121)">
+<g class="label" data-id="id_Drink_Size_37" transform="translate(-0.10546875, -9.5)">
+<g>
+<rect class="background" style="" x="-17.5" y="-3" width="35.2109375" height="25"/>
+<text y="-10.1" text-anchor="middle" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">uses</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(2119.9149840359364, 424.68333781471614)">
+<g class="inner" transform="translate(0, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">0..1</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(2307.1191403125, 226.99999973214275)">
+<g class="inner" transform="translate(0, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">1</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(2047.064923347998, 535.706683150796)">
+<g class="inner" transform="translate(0, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">1</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(1650.6977032420725, 1390.813371314796)">
+<g class="inner" transform="translate(0, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">0..1</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(1160.4482816683244, 899.8141846834957)">
+<g class="inner" transform="translate(0, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">1</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(2197.55468875, 1104.1000003084891)">
+<g class="inner" transform="translate(-0.201171875, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">0..*</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(1097.1677558524866, 1407.6063402967156)">
+<g class="inner" transform="translate(0, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">1</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(1474.633996302006, 1372.0980812868029)">
+<g class="inner" transform="translate(-0.03125, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">3</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(1625.9297333303732, 1657.2138176356439)">
+<g class="inner" transform="translate(0, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">0..1</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(2034.9024225013382, 1755.1163720184031)">
+<g class="inner" transform="translate(0, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">1</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(2297.8412498242265, 1787.7984468816503)">
+<g class="inner" transform="translate(0, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">1</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(2201.368070618541, 1779.0342418114767)">
+<g class="inner" transform="translate(0, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">1</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(1085.0729885821836, 2124.72594846651)">
+<g class="inner" transform="translate(-0.201171875, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">0..*</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(1311.7004396439013, 2135.9886619563526)">
+<g class="inner" transform="translate(-0.201171875, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">0..*</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(1309.8464501080305, 2166.3633615914705)">
+<g class="inner" transform="translate(-0.201171875, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">0..*</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(1207.9199209375001, 2328.0999984334894)">
+<g class="inner" transform="translate(0, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">1</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(2074.437142327074, 2105.658272228268)">
+<g class="inner" transform="translate(0, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">1</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="edgeTerminals" transform="translate(2187.8978507679767, 2073.6263099174957)">
+<g class="inner" transform="translate(0, -6.5)"/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">1</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="nodes">
+<g class="node default core" id="restaurant-classes-classId-ShopApp-0" data-look="classic" transform="translate(1435.3046875, 87.5)">
+<g class="basic label-container outer-path">
+<path d="M-121.025390625 -79.5 L121.025390625 -79.5 L121.025390625 79.5 L-121.025390625 79.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-121.025390625 -79.5 C-59.072683970806 -79.5, 2.880022683388006 -79.5, 121.025390625 -79.5 M-121.025390625 -79.5 C-24.862777968383355 -79.5, 71.29983468823329 -79.5, 121.025390625 -79.5 M121.025390625 -79.5 C121.025390625 -32.13515252535003, 121.025390625 15.22969494929994, 121.025390625 79.5 M121.025390625 -79.5 C121.025390625 -23.04093646909869, 121.025390625 33.41812706180262, 121.025390625 79.5 M121.025390625 79.5 C36.76216969301626 79.5, -47.50105123896748 79.5, -121.025390625 79.5 M121.025390625 79.5 C60.08098497322755 79.5, -0.8634206785448981 79.5, -121.025390625 79.5 M-121.025390625 79.5 C-121.025390625 43.988391928481526, -121.025390625 8.476783856963053, -121.025390625 -79.5 M-121.025390625 79.5 C-121.025390625 46.47681217304195, -121.025390625 13.453624346083899, -121.025390625 -79.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(0, -59.5)"/>
+<g class="label-group text" transform="translate(-34.73828125, -59.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">ShopApp</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-109.025390625, -14.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-Order</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> order</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-ReceiptWriter</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> receipts</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="methods-group text" transform="translate(-109.025390625, 54.5)">
+<g class="label" style="text-decoration:underline;" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+main(String[]</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> args)</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> void</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="divider" style="">
+<path d="M-121.025390625 -34.5 C-69.86625483105195 -34.49978864296356, -18.707119037103908 -34.49957728592711, 121.025390625 -34.499 M-121.025390625 -34.5 C-66.49319490173973 -34.49977470762357, -11.960999178479454 -34.49954941524715, 121.025390625 -34.499" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-121.025390625 34.5 C-43.23132746734568 34.50032139562928, 34.56273569030864 34.50064279125856, 121.025390625 34.501 M-121.025390625 34.5 C-37.32045135855029 34.50034581561288, 46.38448790789943 34.50069163122576, 121.025390625 34.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default" id="restaurant-classes-classId-AppSettings-1" data-look="classic" transform="translate(833.0341796875, 309.5)">
+<g class="basic label-container outer-path">
+<path d="M-59.15234375 -40.5 L59.15234375 -40.5 L59.15234375 40.5 L-59.15234375 40.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-59.15234375 -40.5 C-24.482342806586445 -40.5, 10.18765813682711 -40.5, 59.15234375 -40.5 M-59.15234375 -40.5 C-23.3612070309663 -40.5, 12.429929688067404 -40.5, 59.15234375 -40.5 M59.15234375 -40.5 C59.15234375 -19.916852909506062, 59.15234375 0.666294180987876, 59.15234375 40.5 M59.15234375 -40.5 C59.15234375 -24.271119950530018, 59.15234375 -8.042239901060036, 59.15234375 40.5 M59.15234375 40.5 C12.367826963572455 40.5, -34.41668982285509 40.5, -59.15234375 40.5 M59.15234375 40.5 C31.16955619539366 40.5, 3.186768640787321 40.5, -59.15234375 40.5 M-59.15234375 40.5 C-59.15234375 14.352692081004882, -59.15234375 -11.794615837990236, -59.15234375 -40.5 M-59.15234375 40.5 C-59.15234375 8.955647560114574, -59.15234375 -22.58870487977085, -59.15234375 -40.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(0, -20.5)"/>
+<g class="label-group text" transform="translate(-47.15234375, -20.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">AppSettings</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-47.15234375, 24.5)"/>
+<g class="methods-group text" transform="translate(-47.15234375, 54.5)"/>
+<g class="divider" style="">
+<path d="M-59.15234375 4.5 C-25.047557495486338 4.500288279247215, 9.057228759027325 4.50057655849443, 59.15234375 4.501 M-59.15234375 4.5 C-12.045711137156019 4.500398180609817, 35.06092147568796 4.500796361219632, 59.15234375 4.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-59.15234375 22.5 C-18.404440576366063 22.500344431856714, 22.343462597267873 22.500688863713428, 59.15234375 22.501 M-59.15234375 22.5 C-29.3647570460384 22.50025178703679, 0.42282965792320226 22.50050357407358, 59.15234375 22.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default" id="restaurant-classes-classId-PageDeck-2" data-look="classic" transform="translate(674.5146484375, 309.5)">
+<g class="basic label-container outer-path">
+<path d="M-49.3671875 -40.5 L49.3671875 -40.5 L49.3671875 40.5 L-49.3671875 40.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-49.3671875 -40.5 C-17.11923395272941 -40.5, 15.128719594541181 -40.5, 49.3671875 -40.5 M-49.3671875 -40.5 C-21.361266690447884 -40.5, 6.644654119104231 -40.5, 49.3671875 -40.5 M49.3671875 -40.5 C49.3671875 -16.38116277365934, 49.3671875 7.737674452681318, 49.3671875 40.5 M49.3671875 -40.5 C49.3671875 -17.63619718733925, 49.3671875 5.227605625321502, 49.3671875 40.5 M49.3671875 40.5 C28.275517859534837 40.5, 7.183848219069674 40.5, -49.3671875 40.5 M49.3671875 40.5 C15.650329854598027 40.5, -18.066527790803946 40.5, -49.3671875 40.5 M-49.3671875 40.5 C-49.3671875 20.249913779785107, -49.3671875 -0.00017244042978603602, -49.3671875 -40.5 M-49.3671875 40.5 C-49.3671875 22.84358741991872, -49.3671875 5.187174839837439, -49.3671875 -40.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(0, -20.5)"/>
+<g class="label-group text" transform="translate(-37.3671875, -20.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">PageDeck</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-37.3671875, 24.5)"/>
+<g class="methods-group text" transform="translate(-37.3671875, 54.5)"/>
+<g class="divider" style="">
+<path d="M-49.3671875 4.5 C-27.36980332182588 4.50022279357294, -5.372419143651761 4.500445587145879, 49.3671875 4.501 M-49.3671875 4.5 C-26.28266887151997 4.5002338042715975, -3.19815024303994 4.500467608543195, 49.3671875 4.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-49.3671875 22.5 C-29.176616224556156 22.50020449383789, -8.986044949112312 22.50040898767578, 49.3671875 22.501 M-49.3671875 22.5 C-14.473239414154762 22.500353412355988, 20.420708671690477 22.50070682471198, 49.3671875 22.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default" id="restaurant-classes-classId-ShopTheme-3" data-look="classic" transform="translate(1502.9609375, 591.5)">
+<g class="basic label-container outer-path">
+<path d="M-56.8125 -40.5 L56.8125 -40.5 L56.8125 40.5 L-56.8125 40.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-56.8125 -40.5 C-13.275688204579943 -40.5, 30.261123590840114 -40.5, 56.8125 -40.5 M-56.8125 -40.5 C-22.23971902455242 -40.5, 12.333061950895157 -40.5, 56.8125 -40.5 M56.8125 -40.5 C56.8125 -8.312348389815696, 56.8125 23.875303220368608, 56.8125 40.5 M56.8125 -40.5 C56.8125 -21.720968542004872, 56.8125 -2.9419370840097443, 56.8125 40.5 M56.8125 40.5 C29.56099778924268 40.5, 2.309495578485361 40.5, -56.8125 40.5 M56.8125 40.5 C14.2124768479163 40.5, -28.3875463041674 40.5, -56.8125 40.5 M-56.8125 40.5 C-56.8125 9.29732513925008, -56.8125 -21.90534972149984, -56.8125 -40.5 M-56.8125 40.5 C-56.8125 21.490199496646103, -56.8125 2.480398993292205, -56.8125 -40.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(0, -20.5)"/>
+<g class="label-group text" transform="translate(-44.8125, -20.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">ShopTheme</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-44.8125, 24.5)"/>
+<g class="methods-group text" transform="translate(-44.8125, 54.5)"/>
+<g class="divider" style="">
+<path d="M-56.8125 4.5 C-25.71475890825878 4.500273687490356, 5.38298218348244 4.500547374980713, 56.8125 4.501 M-56.8125 4.5 C-30.050283075811045 4.500235531062039, -3.2880661516220897 4.500471062124078, 56.8125 4.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-56.8125 22.5 C-23.974923302448346 22.500288999574895, 8.862653395103308 22.500577999149794, 56.8125 22.501 M-56.8125 22.5 C-14.750387551216704 22.50037018360791, 27.31172489756659 22.500740367215823, 56.8125 22.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default" id="restaurant-classes-classId-CityHome-4" data-look="classic" transform="translate(997.8701171875, 591.5)">
+<g class="basic label-container outer-path">
+<path d="M-49.53125 -40.5 L49.53125 -40.5 L49.53125 40.5 L-49.53125 40.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-49.53125 -40.5 C-12.280043447269115 -40.5, 24.97116310546177 -40.5, 49.53125 -40.5 M-49.53125 -40.5 C-11.799509298622937 -40.5, 25.932231402754127 -40.5, 49.53125 -40.5 M49.53125 -40.5 C49.53125 -23.80118924787385, 49.53125 -7.1023784957477005, 49.53125 40.5 M49.53125 -40.5 C49.53125 -23.36769780898578, 49.53125 -6.235395617971562, 49.53125 40.5 M49.53125 40.5 C10.462710170622522 40.5, -28.605829658754956 40.5, -49.53125 40.5 M49.53125 40.5 C14.100959461066608 40.5, -21.329331077866783 40.5, -49.53125 40.5 M-49.53125 40.5 C-49.53125 18.241676573191466, -49.53125 -4.016646853617068, -49.53125 -40.5 M-49.53125 40.5 C-49.53125 15.288919764712453, -49.53125 -9.922160470575093, -49.53125 -40.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(0, -20.5)"/>
+<g class="label-group text" transform="translate(-37.53125, -20.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">CityHome</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-37.53125, 24.5)"/>
+<g class="methods-group text" transform="translate(-37.53125, 54.5)"/>
+<g class="divider" style="">
+<path d="M-49.53125 4.5 C-19.338525466310546 4.500304784600971, 10.854199067378907 4.500609569201942, 49.53125 4.501 M-49.53125 4.5 C-14.875433595738563 4.500349837894301, 19.780382808522873 4.500699675788604, 49.53125 4.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-49.53125 22.5 C-28.627640302119232 22.500211014356573, -7.7240306042384645 22.500422028713142, 49.53125 22.501 M-49.53125 22.5 C-21.117189991178346 22.50028682962785, 7.2968700176433074 22.5005736592557, 49.53125 22.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default" id="restaurant-classes-classId-RestaurantMenu-5" data-look="classic" transform="translate(1443.974609375, 309.5)">
+<g class="basic label-container outer-path">
+<path d="M-74.234375 -40.5 L74.234375 -40.5 L74.234375 40.5 L-74.234375 40.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-74.234375 -40.5 C-25.675927684525853 -40.5, 22.882519630948295 -40.5, 74.234375 -40.5 M-74.234375 -40.5 C-39.895936127857574 -40.5, -5.557497255715148 -40.5, 74.234375 -40.5 M74.234375 -40.5 C74.234375 -17.404958179711656, 74.234375 5.690083640576688, 74.234375 40.5 M74.234375 -40.5 C74.234375 -9.904457348512366, 74.234375 20.691085302975267, 74.234375 40.5 M74.234375 40.5 C40.58856614308714 40.5, 6.942757286174285 40.5, -74.234375 40.5 M74.234375 40.5 C27.070444027642253 40.5, -20.093486944715494 40.5, -74.234375 40.5 M-74.234375 40.5 C-74.234375 15.960208291146685, -74.234375 -8.57958341770663, -74.234375 -40.5 M-74.234375 40.5 C-74.234375 16.390417420214, -74.234375 -7.719165159572, -74.234375 -40.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(0, -20.5)"/>
+<g class="label-group text" transform="translate(-62.234375, -20.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">RestaurantMenu</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-62.234375, 24.5)"/>
+<g class="methods-group text" transform="translate(-62.234375, 54.5)"/>
+<g class="divider" style="">
+<path d="M-74.234375 4.5 C-42.13346351710758 4.500216213253515, -10.032552034215158 4.5004324265070315, 74.234375 4.501 M-74.234375 4.5 C-38.77671361258295 4.500238822387791, -3.3190522251659047 4.500477644775583, 74.234375 4.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-74.234375 22.5 C-22.665129808338584 22.500347340737978, 28.904115383322832 22.500694681475956, 74.234375 22.501 M-74.234375 22.5 C-15.80317140425403 22.500393558938132, 42.62803219149194 22.500787117876264, 74.234375 22.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default" id="restaurant-classes-classId-EntreeBuilder-6" data-look="classic" transform="translate(1690.09375, 309.5)">
+<g class="basic label-container outer-path">
+<path d="M-121.884765625 -67.5 L121.884765625 -67.5 L121.884765625 67.5 L-121.884765625 67.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-121.884765625 -67.5 C-44.4066964000078 -67.5, 33.071372824984394 -67.5, 121.884765625 -67.5 M-121.884765625 -67.5 C-33.993523731933706 -67.5, 53.89771816113259 -67.5, 121.884765625 -67.5 M121.884765625 -67.5 C121.884765625 -28.019500696861954, 121.884765625 11.460998606276092, 121.884765625 67.5 M121.884765625 -67.5 C121.884765625 -39.418137708653234, 121.884765625 -11.33627541730646, 121.884765625 67.5 M121.884765625 67.5 C53.37182844174214 67.5, -15.141108741515723 67.5, -121.884765625 67.5 M121.884765625 67.5 C52.781835854887774 67.5, -16.321093915224452 67.5, -121.884765625 67.5 M-121.884765625 67.5 C-121.884765625 28.929799115454408, -121.884765625 -9.640401769091184, -121.884765625 -67.5 M-121.884765625 67.5 C-121.884765625 26.585396247173854, -121.884765625 -14.329207505652292, -121.884765625 -67.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(0, -47.5)"/>
+<g class="label-group text" transform="translate(-51.31640625, -47.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">EntreeBuilder</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-109.884765625, -2.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-Signature</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> signature</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="methods-group text" transform="translate(-109.884765625, 42.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-currentEntree()</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Entree</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="divider" style="">
+<path d="M-121.884765625 -22.5 C-26.736971445676588 -22.499609681350695, 68.41082273364682 -22.49921936270139, 121.884765625 -22.499 M-121.884765625 -22.5 C-56.6091868345721 -22.499732224210074, 8.6663919558558 -22.499464448420145, 121.884765625 -22.499" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-121.884765625 22.5 C-47.81642462025839 22.500303845770325, 26.251916384483224 22.500607691540655, 121.884765625 22.501 M-121.884765625 22.5 C-59.77892359909803 22.50025477278357, 2.3269184268039425 22.500509545567137, 121.884765625 22.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default core" id="restaurant-classes-classId-Order-7" data-look="classic" transform="translate(2187.5546875, 591.5)">
+<g class="basic label-container outer-path">
+<path d="M-122.3359375 -139.5 L122.3359375 -139.5 L122.3359375 139.5 L-122.3359375 139.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-122.3359375 -139.5 C-51.69971751385644 -139.5, 18.936502472287117 -139.5, 122.3359375 -139.5 M-122.3359375 -139.5 C-37.75208304885612 -139.5, 46.83177140228776 -139.5, 122.3359375 -139.5 M122.3359375 -139.5 C122.3359375 -70.11637764695483, 122.3359375 -0.732755293909662, 122.3359375 139.5 M122.3359375 -139.5 C122.3359375 -70.34896331847445, 122.3359375 -1.1979266369488926, 122.3359375 139.5 M122.3359375 139.5 C41.2439316989491 139.5, -39.848074102101805 139.5, -122.3359375 139.5 M122.3359375 139.5 C56.47695653602652 139.5, -9.38202442794696 139.5, -122.3359375 139.5 M-122.3359375 139.5 C-122.3359375 57.76388092665215, -122.3359375 -23.9722381466957, -122.3359375 -139.5 M-122.3359375 139.5 C-122.3359375 52.603607454142576, -122.3359375 -34.29278509171485, -122.3359375 -139.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(0, -119.5)"/>
+<g class="label-group text" transform="translate(-22, -119.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">Order</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-110.3359375, -74.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-Restaurant</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> restaurant</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-Fulfillment</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> fulfillment</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,37.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-String</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> deliveryAddress</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,61.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-List&lt;MenuItem&gt;</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> items</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="methods-group text" transform="translate(-110.3359375, 42.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+add(MenuItem</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> item)</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> void</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+removeAt(int</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> index)</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> void</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,37.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+totalCents()</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> int</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,61.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+describe()</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> String</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="divider" style="">
+<path d="M-122.3359375 -94.5 C-60.25278227343233 -94.49974625953544, 1.8303729531353383 -94.49949251907088, 122.3359375 -94.499 M-122.3359375 -94.5 C-45.86943604686499 -94.49968747326821, 30.59706540627002 -94.49937494653643, 122.3359375 -94.499" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-122.3359375 22.5 C-46.50602060352399 22.500309924942933, 29.323896292952014 22.500619849885865, 122.3359375 22.501 M-122.3359375 22.5 C-30.461955163018118 22.50037549874638, 61.412027173963764 22.500750997492762, 122.3359375 22.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default" id="restaurant-classes-classId-ReceiptWriter-8" data-look="classic" transform="translate(2297.119140625, 309.5)">
+<g class="basic label-container outer-path">
+<path d="M-127.40234375 -60 L127.40234375 -60 L127.40234375 60 L-127.40234375 60" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-127.40234375 -60 C-25.595819845362797 -60, 76.2107040592744 -60, 127.40234375 -60 M-127.40234375 -60 C-43.35999711702128 -60, 40.68234951595744 -60, 127.40234375 -60 M127.40234375 -60 C127.40234375 -21.427655736225134, 127.40234375 17.144688527549732, 127.40234375 60 M127.40234375 -60 C127.40234375 -18.7723980125468, 127.40234375 22.455203974906397, 127.40234375 60 M127.40234375 60 C67.59548819589503 60, 7.788632641790073 60, -127.40234375 60 M127.40234375 60 C28.202848243109102 60, -70.9966472637818 60, -127.40234375 60 M-127.40234375 60 C-127.40234375 34.117077818707735, -127.40234375 8.23415563741547, -127.40234375 -60 M-127.40234375 60 C-127.40234375 31.356924153925014, -127.40234375 2.7138483078500286, -127.40234375 -60" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(0, -40)"/>
+<g class="label-group text" transform="translate(-52.3046875, -40)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">ReceiptWriter</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-115.40234375, 5)"/>
+<g class="methods-group text" transform="translate(-115.40234375, 35)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+save(Order</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> order)</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Path</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="divider" style="">
+<path d="M-127.40234375 -15 C-73.60602752188782 -14.999788872344713, -19.80971129377565 -14.999577744689425, 127.40234375 -14.999 M-127.40234375 -15 C-25.894686694012037 -14.999601625629214, 75.61297036197593 -14.999203251258429, 127.40234375 -14.999" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-127.40234375 9 C-71.15464038827287 9.000220748306923, -14.90693702654572 9.000441496613846, 127.40234375 9.001 M-127.40234375 9 C-58.4109167103654 9.000270762000953, 10.580510329269202 9.000541524001905, 127.40234375 9.001" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default core" id="restaurant-classes-classId-Restaurant-9" data-look="classic" transform="translate(997.8701171875, 920)">
+<g class="basic label-container outer-path">
+<path d="M-147.6796875 -114 L147.6796875 -114 L147.6796875 114 L-147.6796875 114" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-147.6796875 -114 C-80.47695646191895 -114, -13.27422542383789 -114, 147.6796875 -114 M-147.6796875 -114 C-45.02737949522289 -114, 57.62492850955422 -114, 147.6796875 -114 M147.6796875 -114 C147.6796875 -56.999577838957144, 147.6796875 0.000844322085711724, 147.6796875 114 M147.6796875 -114 C147.6796875 -57.71618003056373, 147.6796875 -1.4323600611274543, 147.6796875 114 M147.6796875 114 C84.82371386025233 114, 21.967740220504638 114, -147.6796875 114 M147.6796875 114 C78.84181266083337 114, 10.003937821666739 114, -147.6796875 114 M-147.6796875 114 C-147.6796875 41.677429238024274, -147.6796875 -30.64514152395145, -147.6796875 -114 M-147.6796875 114 C-147.6796875 50.849776494314625, -147.6796875 -12.30044701137075, -147.6796875 -114" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(-53.125, -94)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">«enumeration»</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="label-group text" transform="translate(-40.95703125, -73)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">Restaurant</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-135.6796875, -28)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">KRUSTY_KRAB</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">CHUM_BUCKET</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="text-decoration:underline;" transform="translate(0,37.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-Map</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> SIGNATURES</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="methods-group text" transform="translate(-135.6796875, 65)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+menu()</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Menu</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+signatures()</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> List&lt;Signature&gt;</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="divider" style="">
+<path d="M-147.6796875 -48 C-71.28490684161648 -47.99974134973485, 5.109873816767049 -47.9994826994697, 147.6796875 -47.999 M-147.6796875 -48 C-30.10453608267092 -47.99960192510762, 87.47061533465816 -47.99920385021524, 147.6796875 -47.999" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-147.6796875 45 C-57.71460068402759 45.000304595331755, 32.250486131944825 45.00060919066352, 147.6796875 45.001 M-147.6796875 45 C-52.26430129581928 45.00032304844295, 43.15108490836144 45.000646096885895, 147.6796875 45.001" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default factory" id="restaurant-classes-classId-SignatureFactory-10" data-look="classic" transform="translate(433.859375, 1209.099998474121)">
+<g class="basic label-container outer-path">
+<path d="M-242.845703125 -82.5 L242.845703125 -82.5 L242.845703125 82.5 L-242.845703125 82.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-242.845703125 -82.5 C-104.49610823731072 -82.5, 33.85348665037856 -82.5, 242.845703125 -82.5 M-242.845703125 -82.5 C-67.43433053595564 -82.5, 107.97704205308872 -82.5, 242.845703125 -82.5 M242.845703125 -82.5 C242.845703125 -49.09121182124838, 242.845703125 -15.682423642496758, 242.845703125 82.5 M242.845703125 -82.5 C242.845703125 -27.772266256695886, 242.845703125 26.955467486608228, 242.845703125 82.5 M242.845703125 82.5 C114.72205978201606 82.5, -13.401583560967879 82.5, -242.845703125 82.5 M242.845703125 82.5 C107.37539768683334 82.5, -28.094907751333324 82.5, -242.845703125 82.5 M-242.845703125 82.5 C-242.845703125 47.71597214435081, -242.845703125 12.931944288701615, -242.845703125 -82.5 M-242.845703125 82.5 C-242.845703125 27.648018155098086, -242.845703125 -27.203963689803828, -242.845703125 -82.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(-38.6875, -62.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">«interface»</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="label-group text" transform="translate(-64.33203125, -41.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">SignatureFactory</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-230.845703125, 3.5)"/>
+<g class="methods-group text" transform="translate(-230.845703125, 33.5)">
+<g class="label" style="text-decoration:underline;" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+forRestaurant(Restaurant</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> restaurant)</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> SignatureFactory</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+createSignatures(Menu</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> menu)</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> List&lt;Signature&gt;</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="divider" style="">
+<path d="M-242.845703125 -16.5 C-120.09098536281363 -16.49974725779336, 2.6637323993727478 -16.49949451558672, 242.845703125 -16.499 M-242.845703125 -16.5 C-144.1845393116473 -16.49979686450585, -45.52337549829463 -16.499593729011696, 242.845703125 -16.499" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-242.845703125 7.5 C-80.97617247834117 7.500333276497306, 80.89335816831766 7.500666552994613, 242.845703125 7.501 M-242.845703125 7.5 C-139.97130733954594 7.50021181020389, -37.09691155409186 7.50042362040778, 242.845703125 7.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default factory" id="restaurant-classes-classId-KrustyKrabSignatureFactory-11" data-look="classic" transform="translate(126.1484375, 1516.599998474121)">
+<g class="basic label-container outer-path">
+<path d="M-118.1484375 -40.5 L118.1484375 -40.5 L118.1484375 40.5 L-118.1484375 40.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-118.1484375 -40.5 C-69.39871131983952 -40.5, -20.648985139679056 -40.5, 118.1484375 -40.5 M-118.1484375 -40.5 C-63.151329484116395 -40.5, -8.154221468232791 -40.5, 118.1484375 -40.5 M118.1484375 -40.5 C118.1484375 -9.849591243789021, 118.1484375 20.800817512421958, 118.1484375 40.5 M118.1484375 -40.5 C118.1484375 -13.164330341083392, 118.1484375 14.171339317833215, 118.1484375 40.5 M118.1484375 40.5 C69.32147512093637 40.5, 20.49451274187274 40.5, -118.1484375 40.5 M118.1484375 40.5 C42.23821719324492 40.5, -33.67200311351016 40.5, -118.1484375 40.5 M-118.1484375 40.5 C-118.1484375 14.363173199320897, -118.1484375 -11.773653601358205, -118.1484375 -40.5 M-118.1484375 40.5 C-118.1484375 14.767399789313238, -118.1484375 -10.965200421373524, -118.1484375 -40.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(0, -20.5)"/>
+<g class="label-group text" transform="translate(-106.1484375, -20.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">KrustyKrabSignatureFactory</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-106.1484375, 24.5)"/>
+<g class="methods-group text" transform="translate(-106.1484375, 54.5)"/>
+<g class="divider" style="">
+<path d="M-118.1484375 4.5 C-35.27101728072323 4.500350734304968, 47.60640293855354 4.500701468609937, 118.1484375 4.501 M-118.1484375 4.5 C-38.33985391523569 4.500337747097099, 41.468729669528614 4.500675494194198, 118.1484375 4.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-118.1484375 22.5 C-40.51745775154963 22.500328531554842, 37.113521996900744 22.50065706310969, 118.1484375 22.501 M-118.1484375 22.5 C-47.05592232603891 22.500300861004504, 24.03659284792218 22.500601722009012, 118.1484375 22.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default factory" id="restaurant-classes-classId-ChumBucketSignatureFactory-12" data-look="classic" transform="translate(418.21484375, 1516.599998474121)">
+<g class="basic label-container outer-path">
+<path d="M-123.91796875 -40.5 L123.91796875 -40.5 L123.91796875 40.5 L-123.91796875 40.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-123.91796875 -40.5 C-73.1880691745956 -40.5, -22.45816959919118 -40.5, 123.91796875 -40.5 M-123.91796875 -40.5 C-53.8419772072573 -40.5, 16.234014335485398 -40.5, 123.91796875 -40.5 M123.91796875 -40.5 C123.91796875 -17.107826299041417, 123.91796875 6.284347401917167, 123.91796875 40.5 M123.91796875 -40.5 C123.91796875 -22.123811814363492, 123.91796875 -3.747623628726984, 123.91796875 40.5 M123.91796875 40.5 C37.39356104188789 40.5, -49.130846666224215 40.5, -123.91796875 40.5 M123.91796875 40.5 C30.555398429874344 40.5, -62.80717189025131 40.5, -123.91796875 40.5 M-123.91796875 40.5 C-123.91796875 12.754434744617505, -123.91796875 -14.99113051076499, -123.91796875 -40.5 M-123.91796875 40.5 C-123.91796875 22.14480296349543, -123.91796875 3.789605926990859, -123.91796875 -40.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(0, -20.5)"/>
+<g class="label-group text" transform="translate(-111.91796875, -20.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">ChumBucketSignatureFactory</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-111.91796875, 24.5)"/>
+<g class="methods-group text" transform="translate(-111.91796875, 54.5)"/>
+<g class="divider" style="">
+<path d="M-123.91796875 4.5 C-28.963429055308538 4.500383134668251, 65.99111063938292 4.500766269336502, 123.91796875 4.501 M-123.91796875 4.5 C-71.11521490439083 4.500213055275108, -18.312461058781636 4.500426110550215, 123.91796875 4.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-123.91796875 22.5 C-65.00172149550534 22.500237722776806, -6.085474241010658 22.50047544555361, 123.91796875 22.501 M-123.91796875 22.5 C-36.66534297366607 22.500352058005213, 50.58728280266786 22.500704116010425, 123.91796875 22.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default core" id="restaurant-classes-classId-Signature-13" data-look="classic" transform="translate(1453.67578125, 1516.599998474121)">
+<g class="basic label-container outer-path">
+<path d="M-323.63671875 -123.2249984741211 L323.63671875 -123.2249984741211 L323.63671875 123.2249984741211 L-323.63671875 123.2249984741211" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-323.63671875 -123.2249984741211 C-85.78551656548083 -123.2249984741211, 152.06568561903833 -123.2249984741211, 323.63671875 -123.2249984741211 M-323.63671875 -123.2249984741211 C-84.17399467597701 -123.2249984741211, 155.28872939804597 -123.2249984741211, 323.63671875 -123.2249984741211 M323.63671875 -123.2249984741211 C323.63671875 -60.08686627020966, 323.63671875 3.051265933701771, 323.63671875 123.2249984741211 M323.63671875 -123.2249984741211 C323.63671875 -49.80498122938462, 323.63671875 23.615036015351848, 323.63671875 123.2249984741211 M323.63671875 123.2249984741211 C114.18077153299245 123.2249984741211, -95.2751756840151 123.2249984741211, -323.63671875 123.2249984741211 M323.63671875 123.2249984741211 C175.2485480853457 123.2249984741211, 26.860377420691407 123.2249984741211, -323.63671875 123.2249984741211 M-323.63671875 123.2249984741211 C-323.63671875 50.82397990535725, -323.63671875 -21.577038663406597, -323.63671875 -123.2249984741211 M-323.63671875 123.2249984741211 C-323.63671875 27.481684558559223, -323.63671875 -68.26162935700265, -323.63671875 -123.2249984741211" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(-30.9375, -103.2249984741211)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">«record»</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="label-group text" transform="translate(-36.4609375, -82.2249984741211)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">Signature</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-311.63671875, -37.224998474121094)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-String</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> name</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-String</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> defaultBase</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,37.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-Map&lt;Topping,</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Integer&gt;</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> defaultPortions</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="methods-group text" transform="translate(-311.63671875, 55.775001525878906)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+startingCents()</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> int</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,14.350000381469727)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+make(String</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> base,</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Size</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> size,</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Map</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> portions,</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Set</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> accompaniments,</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> boolean</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> special)</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+</tspan>
+<tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Entree</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="divider" style="">
+<path d="M-323.63671875 -57.224998474121094 C-108.37242862316003 -57.224665903251264, 106.89186150367993 -57.224333332381434, 323.63671875 -57.223998474121096 M-323.63671875 -57.224998474121094 C-140.17558309846117 -57.22471503728432, 43.28555255307765 -57.22443160044755, 323.63671875 -57.223998474121096" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-323.63671875 35.775001525878906 C-68.66932185777867 35.77539543575087, 186.29807503444266 35.77578934562283, 323.63671875 35.776001525878904 M-323.63671875 35.775001525878906 C-140.0765564599059 35.775285115706104, 43.483605830188196 35.7755687055333, 323.63671875 35.776001525878904" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default" id="restaurant-classes-classId-Menu-14" data-look="classic" transform="translate(836.0859375, 1516.599998474121)">
+<g class="basic label-container outer-path">
+<path d="M-243.953125 -150 L243.953125 -150 L243.953125 150 L-243.953125 150" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-243.953125 -150 C-57.50264827110328 -150, 128.94782845779343 -150, 243.953125 -150 M-243.953125 -150 C-74.3621533183879 -150, 95.2288183632242 -150, 243.953125 -150 M243.953125 -150 C243.953125 -66.45032190026852, 243.953125 17.09935619946296, 243.953125 150 M243.953125 -150 C243.953125 -58.72534082414833, 243.953125 32.549318351703334, 243.953125 150 M243.953125 150 C133.20078399211164 150, 22.448442984223277 150, -243.953125 150 M243.953125 150 C139.1545139612142 150, 34.355902922428385 150, -243.953125 150 M-243.953125 150 C-243.953125 61.1845534320629, -243.953125 -27.630893135874203, -243.953125 -150 M-243.953125 150 C-243.953125 69.22507200366552, -243.953125 -11.549855992668967, -243.953125 -150" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(-30.9375, -130)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">«record»</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="label-group text" transform="translate(-21.6640625, -109)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">Menu</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-231.953125, -64)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-List&lt;String&gt;</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> buns</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-List&lt;Topping&gt;</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> toppings</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,37.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-List&lt;String&gt;</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> accompaniments</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,61.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-List&lt;String&gt;</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> drinks</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,85.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-List&lt;String&gt;</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> sides</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="methods-group text" transform="translate(-231.953125, 77)">
+<g class="label" style="text-decoration:underline;" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+baseCents(Size</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> size)</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> int</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="text-decoration:underline;" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+drinkCents(Size</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> size)</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> int</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="text-decoration:underline;" transform="translate(0,37.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+toppingCents(Category</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> category,</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Size</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> size,</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> int</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> portions)</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> int</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="divider" style="">
+<path d="M-243.953125 -84 C-57.679969272368226 -83.99961821936954, 128.59318645526355 -83.99923643873909, 243.953125 -83.999 M-243.953125 -84 C-137.68011590826268 -83.99978218559592, -31.407106816525385 -83.99956437119184, 243.953125 -83.999" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-243.953125 57 C-128.47394371645242 57.00023668313592, -12.994762432904821 57.000473366271834, 243.953125 57.001 M-243.953125 57 C-50.38530799531776 57.00039673157908, 143.18250900936448 57.00079346315815, 243.953125 57.001" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default" id="restaurant-classes-classId-MenuItem-15" data-look="classic" transform="translate(2187.5546875, 1209.099998474121)">
+<g class="basic label-container outer-path">
+<path d="M-98.140625 -82.5 L98.140625 -82.5 L98.140625 82.5 L-98.140625 82.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-98.140625 -82.5 C-48.73516239978125 -82.5, 0.6703002004374952 -82.5, 98.140625 -82.5 M-98.140625 -82.5 C-45.30706523466519 -82.5, 7.526494530669623 -82.5, 98.140625 -82.5 M98.140625 -82.5 C98.140625 -40.12794839008099, 98.140625 2.244103219838024, 98.140625 82.5 M98.140625 -82.5 C98.140625 -44.11887829243643, 98.140625 -5.737756584872855, 98.140625 82.5 M98.140625 82.5 C20.81127612368408 82.5, -56.51807275263184 82.5, -98.140625 82.5 M98.140625 82.5 C24.24711160602253 82.5, -49.64640178795494 82.5, -98.140625 82.5 M-98.140625 82.5 C-98.140625 47.52897664566034, -98.140625 12.557953291320686, -98.140625 -82.5 M-98.140625 82.5 C-98.140625 32.15575456542557, -98.140625 -18.188490869148865, -98.140625 -82.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(-38.6875, -62.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">«interface»</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="label-group text" transform="translate(-38.9375, -41.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">MenuItem</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-86.140625, 3.5)"/>
+<g class="methods-group text" transform="translate(-86.140625, 33.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+priceCents()</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> int</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+describe()</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> String</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="divider" style="">
+<path d="M-98.140625 -16.5 C-33.59944790311516 -16.49967118011987, 30.941729193769675 -16.499342360239737, 98.140625 -16.499 M-98.140625 -16.5 C-36.08853043483306 -16.49968386132366, 25.96356413033388 -16.49936772264732, 98.140625 -16.499" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-98.140625 7.5 C-22.576086960346515 7.500384980929353, 52.98845107930697 7.500769961858707, 98.140625 7.501 M-98.140625 7.5 C-31.579396559312272 7.500339111496594, 34.981831881375456 7.500678222993186, 98.140625 7.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default core" id="restaurant-classes-classId-Entree-16" data-look="classic" transform="translate(1869.7275390625, 1879.599998474121)">
+<g class="basic label-container outer-path">
+<path d="M-147.1328125 -138 L147.1328125 -138 L147.1328125 138 L-147.1328125 138" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-147.1328125 -138 C-65.30587659208491 -138, 16.521059315830172 -138, 147.1328125 -138 M-147.1328125 -138 C-41.35433870358621 -138, 64.42413509282758 -138, 147.1328125 -138 M147.1328125 -138 C147.1328125 -39.24588932038975, 147.1328125 59.5082213592205, 147.1328125 138 M147.1328125 -138 C147.1328125 -80.70464554026199, 147.1328125 -23.409291080524, 147.1328125 138 M147.1328125 138 C49.0473244879843 138, -49.038163524031404 138, -147.1328125 138 M147.1328125 138 C62.85362471938522 138, -21.425563061229553 138, -147.1328125 138 M-147.1328125 138 C-147.1328125 82.32810972753893, -147.1328125 26.65621945507786, -147.1328125 -138 M-147.1328125 138 C-147.1328125 78.80200068273311, -147.1328125 19.604001365466218, -147.1328125 -138" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(-30.9375, -118)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">«record»</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="label-group text" transform="translate(-24.19140625, -97)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">Entree</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-135.1328125, -52)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-String</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> base</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-Size</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> size</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,37.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-Map&lt;Topping,</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Integer&gt;</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> portions</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,61.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-Set&lt;String&gt;</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> accompaniments</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,85.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-boolean</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> special</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,109.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-Signature</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> signature</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="methods-group text" transform="translate(-135.1328125, 113)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+name()</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> String</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="divider" style="">
+<path d="M-147.1328125 -72 C-30.222048694235937 -71.99960270329296, 86.68871511152813 -71.99920540658593, 147.1328125 -71.999 M-147.1328125 -72 C-84.44776035795567 -71.9997869779994, -21.762708215911346 -71.99957395599883, 147.1328125 -71.999" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-147.1328125 93 C-83.20747019712064 93.00021723686653, -19.28212789424127 93.00043447373307, 147.1328125 93.001 M-147.1328125 93 C-85.95566374115919 93.00020789770724, -24.778514982318356 93.0004157954145, 147.1328125 93.001" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default" id="restaurant-classes-classId-Combo-17" data-look="classic" transform="translate(2168.59375, 1516.599998474121)">
+<g class="basic label-container outer-path">
+<path d="M-152.5234375 -72 L152.5234375 -72 L152.5234375 72 L-152.5234375 72" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-152.5234375 -72 C-66.76480111464357 -72, 18.99383527071285 -72, 152.5234375 -72 M-152.5234375 -72 C-67.36479400591844 -72, 17.79384948816312 -72, 152.5234375 -72 M152.5234375 -72 C152.5234375 -26.646812643565617, 152.5234375 18.706374712868765, 152.5234375 72 M152.5234375 -72 C152.5234375 -21.716523833644885, 152.5234375 28.56695233271023, 152.5234375 72 M152.5234375 72 C76.44234965181063 72, 0.3612618036212609 72, -152.5234375 72 M152.5234375 72 C51.61796895855876 72, -49.287499582882475 72, -152.5234375 72 M-152.5234375 72 C-152.5234375 16.929606553210718, -152.5234375 -38.140786893578564, -152.5234375 -72 M-152.5234375 72 C-152.5234375 15.293743480294403, -152.5234375 -41.412513039411195, -152.5234375 -72" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(0, -52)"/>
+<g class="label-group text" transform="translate(-27.171875, -52)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">Combo</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-140.5234375, -7)"/>
+<g class="methods-group text" transform="translate(-140.5234375, 23)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+priceCents()</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> int</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">+withEntree(Entree</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> entree)</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> :</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Combo</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="divider" style="">
+<path d="M-152.5234375 -27 C-64.5367006550175 -26.999711563225013, 23.450036189965004 -26.999423126450026, 152.5234375 -26.999 M-152.5234375 -27 C-37.6526591290975 -26.99962343237127, 77.218119241805 -26.999246864742535, 152.5234375 -26.999" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-152.5234375 -3 C-52.31921720561907 -2.9996715120576325, 47.88500308876186 -2.999343024115265, 152.5234375 -2.999 M-152.5234375 -3 C-38.29332403164469 -2.9996255325891528, 75.93678943671063 -2.999251065178305, 152.5234375 -2.999" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default" id="restaurant-classes-classId-Drink-18" data-look="classic" transform="translate(2182.5927734375, 1879.599998474121)">
+<g class="basic label-container outer-path">
+<path d="M-73.55078125 -79.5 L73.55078125 -79.5 L73.55078125 79.5 L-73.55078125 79.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-73.55078125 -79.5 C-31.515170549280768 -79.5, 10.520440151438464 -79.5, 73.55078125 -79.5 M-73.55078125 -79.5 C-23.01223757051408 -79.5, 27.526306108971838 -79.5, 73.55078125 -79.5 M73.55078125 -79.5 C73.55078125 -44.38258867673539, 73.55078125 -9.265177353470776, 73.55078125 79.5 M73.55078125 -79.5 C73.55078125 -17.757630041348996, 73.55078125 43.98473991730201, 73.55078125 79.5 M73.55078125 79.5 C39.84757584606906 79.5, 6.1443704421381256 79.5, -73.55078125 79.5 M73.55078125 79.5 C30.987852607452567 79.5, -11.575076035094867 79.5, -73.55078125 79.5 M-73.55078125 79.5 C-73.55078125 43.079729339689095, -73.55078125 6.65945867937819, -73.55078125 -79.5 M-73.55078125 79.5 C-73.55078125 28.89991261243562, -73.55078125 -21.700174775128758, -73.55078125 -79.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(-30.9375, -59.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">«record»</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="label-group text" transform="translate(-21.2265625, -38.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">Drink</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-61.55078125, 6.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-String</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> flavor</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-Size</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> size</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="methods-group text" transform="translate(-61.55078125, 75.5)"/>
+<g class="divider" style="">
+<path d="M-73.55078125 -13.5 C-16.19740858942115 -13.49961011037758, 41.1559640711577 -13.49922022075516, 73.55078125 -13.499 M-73.55078125 -13.5 C-23.390957919672125 -13.499659012300905, 26.76886541065575 -13.499318024601807, 73.55078125 -13.499" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-73.55078125 55.5 C-40.84262159493712 55.50022235086493, -8.134461939874242 55.50044470172987, 73.55078125 55.501 M-73.55078125 55.5 C-18.313310602753596 55.50037550566906, 36.92416004449281 55.50075101133813, 73.55078125 55.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default" id="restaurant-classes-classId-Side-19" data-look="classic" transform="translate(2379.3388671875, 1879.599998474121)">
+<g class="basic label-container outer-path">
+<path d="M-73.1953125 -67.5 L73.1953125 -67.5 L73.1953125 67.5 L-73.1953125 67.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-73.1953125 -67.5 C-32.71591119128669 -67.5, 7.763490117426613 -67.5, 73.1953125 -67.5 M-73.1953125 -67.5 C-31.734837138616882 -67.5, 9.725638222766236 -67.5, 73.1953125 -67.5 M73.1953125 -67.5 C73.1953125 -22.547866270839812, 73.1953125 22.404267458320376, 73.1953125 67.5 M73.1953125 -67.5 C73.1953125 -14.64783963901403, 73.1953125 38.20432072197194, 73.1953125 67.5 M73.1953125 67.5 C19.853355381913225 67.5, -33.48860173617355 67.5, -73.1953125 67.5 M73.1953125 67.5 C21.879426114945204 67.5, -29.436460270109592 67.5, -73.1953125 67.5 M-73.1953125 67.5 C-73.1953125 30.85731928977001, -73.1953125 -5.785361420459978, -73.1953125 -67.5 M-73.1953125 67.5 C-73.1953125 38.71993278813661, -73.1953125 9.93986557627322, -73.1953125 -67.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(-30.9375, -47.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">«record»</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="label-group text" transform="translate(-16.2109375, -26.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">Side</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-61.1953125, 18.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-String</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> name</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="methods-group text" transform="translate(-61.1953125, 63.5)"/>
+<g class="divider" style="">
+<path d="M-73.1953125 -1.5 C-30.570911896865013 -1.4997088310771054, 12.053488706269974 -1.4994176621542106, 73.1953125 -1.499 M-73.1953125 -1.5 C-20.156100187324036 -1.499637687097021, 32.88311212535193 -1.4992753741940419, 73.1953125 -1.499" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-73.1953125 43.5 C-29.31012135879802 43.50029978143164, 14.575069782403958 43.50059956286328, 73.1953125 43.501 M-73.1953125 43.5 C-36.1666814800399 43.50025294400526, 0.8619495399202037 43.500505888010515, 73.1953125 43.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default" id="restaurant-classes-classId-Topping-20" data-look="classic" transform="translate(1197.919921875, 2184.099998474121)">
+<g class="basic label-container outer-path">
+<path d="M-96.400390625 -79.5 L96.400390625 -79.5 L96.400390625 79.5 L-96.400390625 79.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-96.400390625 -79.5 C-26.277158696666945 -79.5, 43.84607323166611 -79.5, 96.400390625 -79.5 M-96.400390625 -79.5 C-28.49963172968158 -79.5, 39.40112716563684 -79.5, 96.400390625 -79.5 M96.400390625 -79.5 C96.400390625 -18.88462724577439, 96.400390625 41.73074550845122, 96.400390625 79.5 M96.400390625 -79.5 C96.400390625 -26.96695181624615, 96.400390625 25.566096367507697, 96.400390625 79.5 M96.400390625 79.5 C56.204716693750065 79.5, 16.00904276250013 79.5, -96.400390625 79.5 M96.400390625 79.5 C44.81808134779691 79.5, -6.764227929406175 79.5, -96.400390625 79.5 M-96.400390625 79.5 C-96.400390625 26.8146270429649, -96.400390625 -25.8707459140702, -96.400390625 -79.5 M-96.400390625 79.5 C-96.400390625 17.16331750707738, -96.400390625 -45.17336498584524, -96.400390625 -79.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(-30.9375, -59.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">«record»</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="label-group text" transform="translate(-31.39453125, -38.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">Topping</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-84.400390625, 6.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-String</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> name</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">-Category</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> category</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="methods-group text" transform="translate(-84.400390625, 75.5)"/>
+<g class="divider" style="">
+<path d="M-96.400390625 -13.5 C-30.934732851575006 -13.499660449209028, 34.53092492184999 -13.499320898418057, 96.400390625 -13.499 M-96.400390625 -13.5 C-23.591552149282364 -13.499622362326523, 49.21728632643527 -13.499244724653048, 96.400390625 -13.499" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-96.400390625 55.5 C-31.26396179255991 55.500337843178905, 33.87246703988018 55.5006756863578, 96.400390625 55.501 M-96.400390625 55.5 C-57.19105930304422 55.50020336707698, -17.98172798108844 55.500406734153955, 96.400390625 55.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default" id="restaurant-classes-classId-Size-21" data-look="classic" transform="translate(2154.9873046875, 2184.099998474121)">
+<g class="basic label-container outer-path">
+<path d="M-70.2109375 -91.5 L70.2109375 -91.5 L70.2109375 91.5 L-70.2109375 91.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-70.2109375 -91.5 C-40.02622788613713 -91.5, -9.841518272274257 -91.5, 70.2109375 -91.5 M-70.2109375 -91.5 C-19.827976446848645 -91.5, 30.55498460630271 -91.5, 70.2109375 -91.5 M70.2109375 -91.5 C70.2109375 -27.86157357490488, 70.2109375 35.77685285019024, 70.2109375 91.5 M70.2109375 -91.5 C70.2109375 -49.664297038012585, 70.2109375 -7.828594076025169, 70.2109375 91.5 M70.2109375 91.5 C30.4896928894728 91.5, -9.231551721054402 91.5, -70.2109375 91.5 M70.2109375 91.5 C39.39949144752869 91.5, 8.588045395057371 91.5, -70.2109375 91.5 M-70.2109375 91.5 C-70.2109375 41.439988659051934, -70.2109375 -8.620022681896131, -70.2109375 -91.5 M-70.2109375 91.5 C-70.2109375 26.11897777775677, -70.2109375 -39.26204444448646, -70.2109375 -91.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(-53.125, -71.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">«enumeration»</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="label-group text" transform="translate(-15.08984375, -50.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">Size</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-58.2109375, -5.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">SMALL</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">MEDIUM</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,37.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">LARGE</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="methods-group text" transform="translate(-58.2109375, 87.5)"/>
+<g class="divider" style="">
+<path d="M-70.2109375 -25.5 C-32.529598748243586 -25.49973165620562, 5.151740003512828 -25.499463312411233, 70.2109375 -25.499 M-70.2109375 -25.5 C-27.5226748176469 -25.499695999909683, 15.165587864706197 -25.499391999819366, 70.2109375 -25.499" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-70.2109375 67.5 C-33.73615793969579 67.50025975140669, 2.738621620608427 67.50051950281336, 70.2109375 67.501 M-70.2109375 67.5 C-24.130030230360397 67.50032816046125, 21.950877039279206 67.5006563209225, 70.2109375 67.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+<g class="node default" id="restaurant-classes-classId-Category-22" data-look="classic" transform="translate(1197.919921875, 2454.099998474121)">
+<g class="basic label-container outer-path">
+<path d="M-84.76953125 -103.5 L84.76953125 -103.5 L84.76953125 103.5 L-84.76953125 103.5" stroke="none" stroke-width="0" fill="#eaf2ed" style=""/>
+<path d="M-84.76953125 -103.5 C-47.83700496750977 -103.5, -10.90447868501954 -103.5, 84.76953125 -103.5 M-84.76953125 -103.5 C-39.13152602956313 -103.5, 6.506479190873733 -103.5, 84.76953125 -103.5 M84.76953125 -103.5 C84.76953125 -30.436088078919298, 84.76953125 42.627823842161405, 84.76953125 103.5 M84.76953125 -103.5 C84.76953125 -54.11284997686339, 84.76953125 -4.7256999537267745, 84.76953125 103.5 M84.76953125 103.5 C36.1018624125129 103.5, -12.565806424974198 103.5, -84.76953125 103.5 M84.76953125 103.5 C42.869294891642284 103.5, 0.9690585332845671 103.5, -84.76953125 103.5 M-84.76953125 103.5 C-84.76953125 45.27945547273363, -84.76953125 -12.941089054532739, -84.76953125 -103.5 M-84.76953125 103.5 C-84.76953125 55.75498907005864, -84.76953125 8.009978140117283, -84.76953125 -103.5" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="annotation-group text" transform="translate(-53.125, -83.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">«enumeration»</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="label-group text" transform="translate(-34.5546875, -62.5)">
+<g class="label" style="font-weight: bolder" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" font-weight="">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="">Category</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="members-group text" transform="translate(-72.76953125, -17.5)">
+<g class="label" style="" transform="translate(0,-10.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">PROTEIN</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,13.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">CHEESE</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,37.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">REGULAR</tspan>
+</tspan>
+</text>
+</g>
+</g>
+<g class="label" style="" transform="translate(0,61.5)">
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">CONDIMENT</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="methods-group text" transform="translate(-72.76953125, 99.5)"/>
+<g class="divider" style="">
+<path d="M-84.76953125 -37.5 C-30.641463943451413 -37.499680733947045, 23.486603363097174 -37.49936146789408, 84.76953125 -37.499 M-84.76953125 -37.5 C-20.575791364387484 -37.49962136313049, 43.61794852122503 -37.499242726260974, 84.76953125 -37.499" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+<g class="divider" style="">
+<path d="M-84.76953125 79.5 C-35.06507160597162 79.50029317408573, 14.639388038056765 79.50058634817147, 84.76953125 79.501 M-84.76953125 79.5 C-31.56801998779826 79.5003138009051, 21.633491274403482 79.50062760181021, 84.76953125 79.501" stroke="#44686c" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="restaurant-classes-drop-shadow" height="130%" width="130%">
+<feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/>
+</filter>
+</defs>
+<defs>
+<filter id="restaurant-classes-drop-shadow-small" height="150%" width="150%">
+<feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/>
+</filter>
+</defs>
+<linearGradient id="restaurant-classes-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#44686c" stop-opacity="1"/>
+<stop offset="100%" stop-color="hsl(22.5, 0%, 83.3333333333%)" stop-opacity="1"/>
+</linearGradient>
+</svg>
+</svg>

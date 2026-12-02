@@ -1,0 +1,21 @@
+# Compiled Java classes and local build directories
+*.class
+bin/
+out/
+build/
+target/
+
+# Each confirmed order creates a local receipt.
+/receipts/
+/shop-settings.properties
+
+# Local IDE state and operating system files
+.idea/*
+!.idea/.name
+!.idea/misc.xml
+!.idea/modules.xml
+!.idea/encodings.xml
+*.iml
+!/bikini-bottom-food-shops.iml
+.DS_Store
+Thumbs.db
