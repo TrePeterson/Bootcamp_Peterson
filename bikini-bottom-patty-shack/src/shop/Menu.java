@@ -3,6 +3,8 @@ package shop;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public record Menu(List<String> buns, List<Topping> toppings, List<String> accompaniments,
                    List<String> drinks, List<String> sides) {
@@ -19,12 +21,11 @@ public record Menu(List<String> buns, List<Topping> toppings, List<String> accom
     static Menu krustyKrab() {
         List<Topping> toppings = new ArrayList<>();
         add(toppings, Category.PROTEIN, "Krabby Patty", "Crispy Kelp Patty", "Grilled Chicken",
-                "Bacon", "Smoked Turkey", "Mushroom Patty");
+                "Bacon", "Mushroom Patty");
         add(toppings, Category.CHEESE, "Cheddar", "Swiss", "Pepper Jack", "Mozzarella");
-        add(toppings, Category.REGULAR, "Lettuce", "Tomato", "Pickles", "Onion", "Jalapeños",
-                "Pineapple", "Sautéed Mushrooms", "Crispy Onions", "Shredded Kelp");
+        add(toppings, Category.REGULAR, "Lettuce", "Tomato", "Pickles", "Jalapeños", "Shredded Kelp");
         add(toppings, Category.CONDIMENT, "Ketchup", "Mustard", "Mayo", "Secret Sauce",
-                "Barbecue Sauce", "Jellyfish Jelly");
+                "Jellyfish Jelly");
         return new Menu(
                 List.of("Classic Sesame", "Kelp Bun", "Coral Brioche", "Sea-Salt Pretzel"), toppings,
                 List.of("Pickle Spear", "Kelp Slaw"),
@@ -35,12 +36,12 @@ public record Menu(List<String> buns, List<Topping> toppings, List<String> accom
     static Menu chumBucket() {
         List<Topping> toppings = new ArrayList<>();
         add(toppings, Category.PROTEIN, "Skewered Chum", "Crispy Chum Nuggets", "Smoked Chum",
-                "Spicy Chum Bites", "Chum Crumble", "Chum Sausage");
+                "Spicy Chum Bites", "Chum Crumble");
         add(toppings, Category.CHEESE, "Smoked Gouda", "Sharp Cheddar", "Provolone", "Blue Cheese");
         add(toppings, Category.REGULAR, "Purple Cabbage", "Chum Pickles", "Roasted Peppers",
-                "Red Onion", "Cucumber", "Corn Relish", "Sea Lettuce", "Carrot Ribbons", "Crispy Garlic");
+                "Red Onion", "Crispy Garlic");
         add(toppings, Category.CONDIMENT, "Plankton Sauce", "Hot Kelp Sauce", "Garlic Mayo",
-                "Tangy Relish", "Smoky Mustard", "Chum Glaze");
+                "Smoky Mustard", "Chum Glaze");
         return new Menu(
                 List.of("Chum Sesame", "Midnight Rye", "Rusty Pretzel", "Plankton Potato Roll"), toppings,
                 List.of("Chum Slaw", "Pickled Kelp"),
@@ -52,6 +53,14 @@ public record Menu(List<String> buns, List<Topping> toppings, List<String> accom
         for (String name : names) {
             toppings.add(new Topping(name, category));
         }
+    }
+
+    List<Topping> toppings(Category category) {
+        return toppings.stream().filter(topping -> topping.category() == category).toList();
+    }
+
+    Entree plainBurger() {
+        return new Entree(buns.get(0), Size.SMALL, Map.of(), Set.of(), false);
     }
 
     public static int baseCents(Size size) {

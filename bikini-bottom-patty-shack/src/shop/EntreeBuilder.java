@@ -24,17 +24,17 @@ final class EntreeBuilder extends JPanel {
     private final JLabel price;
     private final Set<Topping> displayed = new LinkedHashSet<>();
     private final JPanel ingredientRows = new JPanel();
+    private final JComboBox<Category> ingredientGroup = new JComboBox<>(Category.values());
     private final JComboBox<Topping> available = new JComboBox<>();
+    private final JButton addButton;
     private final Menu menu;
 
     EntreeBuilder(Restaurant restaurant, Consumer<Entree> onAdd, Runnable onBack) {
-        this(restaurant, new Entree(restaurant.menu().buns().get(0), Size.SMALL, Map.of(), Set.of(), false),
-                null, false, onAdd, onBack);
+        this(restaurant, restaurant.menu().plainBurger(), null, false, onAdd, onBack);
     }
 
     EntreeBuilder(Restaurant restaurant, Signature signature, Consumer<Entree> onAdd, Runnable onBack) {
-        this(restaurant, signature.make(signature.defaultBase(), Size.SMALL, signature.defaultPortions(),
-                Set.of(), false), null, false, onAdd, onBack);
+        this(restaurant, signature.asListed(), null, false, onAdd, onBack);
     }
 
     EntreeBuilder(Restaurant restaurant, Entree item, Consumer<Entree> onSave, Runnable onBack) {
@@ -53,6 +53,7 @@ final class EntreeBuilder extends JPanel {
         combo = meal;
         price = label("", 23, Font.BOLD, theme.ink);
         menu = restaurant.menu();
+        addButton = theme.button("Add ingredient", false, this::addSelectedIngredient);
         String submitLabel = editing ? "Save changes" : meal == null ? "Add to cart" : "Add combo";
         JButton submit = theme.button(submitLabel, true, () -> onSubmit.accept(currentEntree()));
         portions = new LinkedHashMap<>(item.portions());
@@ -72,7 +73,8 @@ final class EntreeBuilder extends JPanel {
 
         JPanel heading = theme.panel(new BorderLayout(15, 0), true);
         heading.setBorder(new EmptyBorder(9, 15, 9, 15));
-        JLabel illustration = new JLabel(new MenuArt(restaurant, item.name(), 78));
+        String artName = meal == null || restaurant != Restaurant.CHUM_BUCKET ? item.name() : meal.name();
+        JLabel illustration = new JLabel(new MenuArt(restaurant, artName, 78));
         illustration.getAccessibleContext().setAccessibleName(item.name() + " illustration");
         heading.add(illustration, BorderLayout.WEST);
         JPanel title = vertical(theme.header);
@@ -177,11 +179,14 @@ final class EntreeBuilder extends JPanel {
         theme.styleScroll(scroll);
         scroll.getVerticalScrollBar().setUnitIncrement(18);
         panel.add(scroll);
+        nameControl(ingredientGroup, "Ingredient group");
+        theme.styleCombo(ingredientGroup);
+        ingredientGroup.addActionListener(e -> updateAvailable());
         nameControl(available, "Add ingredient");
         theme.styleCombo(available);
         DefaultListCellRenderer standard = (DefaultListCellRenderer) available.getRenderer();
         available.setRenderer((list, topping, index, selected, focus) -> {
-            String text = "Choose an ingredient";
+            String text = available.getItemCount() == 0 ? "All in this group are listed" : "Choose an ingredient";
             if (topping != null) {
                 int cost = Menu.toppingCents(topping.category(), selectedSize(), 1);
                 text = topping.name() + (cost == 0 ? " (included)" : " (+" + Menu.money(cost) + ")");
@@ -190,25 +195,35 @@ final class EntreeBuilder extends JPanel {
         });
         JPanel add = new JPanel(new BorderLayout(8, 0));
         add.setOpaque(false);
-        JButton addButton = theme.button("Add ingredient", false, () -> {
-            Topping topping = (Topping) available.getSelectedItem();
-            if (topping == null) return;
-            displayed.add(topping);
-            portions.put(topping, 1);
-            drawRows();
-            refresh();
-            SwingUtilities.invokeLater(() -> {
-                JComponent last = (JComponent) ingredientRows.getComponent(ingredientRows.getComponentCount() - 1);
-                last.scrollRectToVisible(new Rectangle(last.getSize()));
-            });
-        });
-        addButton.setEnabled(false);
         available.addActionListener(e -> addButton.setEnabled(available.getSelectedItem() != null));
+        add.add(ingredientGroup, BorderLayout.WEST);
         add.add(available);
         add.add(addButton, BorderLayout.EAST);
         panel.add(add, BorderLayout.SOUTH);
         drawRows();
         return panel;
+    }
+
+    private void addSelectedIngredient() {
+        Topping topping = (Topping) available.getSelectedItem();
+        if (topping == null) return;
+        displayed.add(topping);
+        portions.put(topping, 1);
+        drawRows();
+        refresh();
+        SwingUtilities.invokeLater(() -> {
+            JComponent last = (JComponent) ingredientRows.getComponent(ingredientRows.getComponentCount() - 1);
+            last.scrollRectToVisible(new Rectangle(last.getSize()));
+        });
+    }
+
+    private void updateAvailable() {
+        Category group = (Category) ingredientGroup.getSelectedItem();
+        var remaining = menu.toppings(group).stream().filter(t -> !displayed.contains(t)).toArray(Topping[]::new);
+        available.setModel(new DefaultComboBoxModel<>(remaining));
+        available.setSelectedIndex(-1);
+        available.setEnabled(remaining.length > 0);
+        addButton.setEnabled(false);
     }
 
     private void drawRows() {
@@ -219,10 +234,7 @@ final class EntreeBuilder extends JPanel {
             ingredientRows.add(empty);
         }
         for (Topping topping : displayed) ingredientRows.add(toppingRow(topping));
-        var remaining = menu.toppings().stream().filter(t -> !displayed.contains(t))
-                .sorted(java.util.Comparator.comparing(Topping::name)).toArray(Topping[]::new);
-        available.setModel(new DefaultComboBoxModel<>(remaining));
-        available.setSelectedIndex(-1);
+        updateAvailable();
         ShopApp owner = (ShopApp) SwingUtilities.getAncestorOfClass(ShopApp.class, this);
         if (owner != null) owner.applySettings(ingredientRows);
         ingredientRows.revalidate();

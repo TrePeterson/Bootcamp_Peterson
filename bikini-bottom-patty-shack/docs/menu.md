@@ -14,10 +14,10 @@ At either restaurant, **Build Your Own Burger** starts with a standard bun for $
 | Choice | Krusty Krab | Chum Bucket |
 | --- | --- | --- |
 | Buns | Classic Sesame, Kelp Bun, Coral Brioche, Sea-Salt Pretzel | Chum Sesame, Midnight Rye, Rusty Pretzel, Plankton Potato Roll |
-| Proteins | Krabby Patty, Crispy Kelp Patty, Grilled Chicken, Bacon, Smoked Turkey, Mushroom Patty | Skewered Chum, Crispy Chum Nuggets, Smoked Chum, Spicy Chum Bites, Chum Crumble, Chum Sausage |
+| Proteins | Krabby Patty, Crispy Kelp Patty, Grilled Chicken, Bacon, Mushroom Patty | Skewered Chum, Crispy Chum Nuggets, Smoked Chum, Spicy Chum Bites, Chum Crumble |
 | Cheeses | Cheddar, Swiss, Pepper Jack, Mozzarella | Smoked Gouda, Sharp Cheddar, Provolone, Blue Cheese |
-| Regular toppings | Lettuce, Tomato, Pickles, Onion, Jalapeños, Pineapple, Sautéed Mushrooms, Crispy Onions, Shredded Kelp | Purple Cabbage, Chum Pickles, Roasted Peppers, Red Onion, Cucumber, Corn Relish, Sea Lettuce, Carrot Ribbons, Crispy Garlic |
-| Condiments | Ketchup, Mustard, Mayo, Secret Sauce, Barbecue Sauce, Jellyfish Jelly | Plankton Sauce, Hot Kelp Sauce, Garlic Mayo, Tangy Relish, Smoky Mustard, Chum Glaze |
+| Regular toppings | Lettuce, Tomato, Pickles, Jalapeños, Shredded Kelp | Purple Cabbage, Chum Pickles, Roasted Peppers, Red Onion, Crispy Garlic |
+| Condiments | Ketchup, Mustard, Mayo, Secret Sauce, Jellyfish Jelly | Plankton Sauce, Hot Kelp Sauce, Garlic Mayo, Smoky Mustard, Chum Glaze |
 | Included accompaniments | Pickle Spear, Kelp Slaw | Chum Slaw, Pickled Kelp |
 | Drinks | Kelp Shake, Coral Cola, Pineapple Punch | Chum Fizz, Bucket Brew, Lime Slush |
 | Main sides | Kelp Fries, Coral Rings | Chum Tots, Bucket Chips |

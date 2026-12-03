@@ -41,7 +41,7 @@ public final class CityHome extends JPanel {
         JPanel headings = ShopTheme.KRUSTY_KRAB.panel(null, true);
         headings.setBorder(new EmptyBorder(14, 20, 15, 20));
         headings.setLayout(new BoxLayout(headings, BoxLayout.Y_AXIS));
-        headings.add(label("Choose a restaurant", 38, Font.BOLD, INK));
+        headings.add(label("Welcome to the bikini bottom!", 34, Font.BOLD, INK));
         headings.add(Box.createVerticalStrut(5));
         headings.add(label("Pick a counter to see what’s on the menu.", 17, Font.PLAIN, MUTED));
         page.add(headings, BorderLayout.NORTH);

@@ -28,6 +28,15 @@ public final class VenuePhoto extends JPanel {
         getAccessibleContext().setAccessibleName(restaurant + " exterior");
     }
 
+    static javax.swing.Icon badge(Restaurant restaurant) {
+        VenuePhoto photo = new VenuePhoto(restaurant);
+        photo.setSize(64, 40);
+        BufferedImage badge = new BufferedImage(64, 40, BufferedImage.TYPE_INT_RGB);
+        Graphics2D graphics = badge.createGraphics();
+        try { photo.paint(graphics); } finally { graphics.dispose(); }
+        return new javax.swing.ImageIcon(badge);
+    }
+
     private static Picture prepare(BufferedImage photo) {
         if (photo == null) return null;
         // A tiny soft-focus copy supplies the sides of letterboxed portraits.
@@ -61,7 +70,11 @@ public final class VenuePhoto extends JPanel {
     }
 
     static void savePhoto(Restaurant restaurant, BufferedImage image) throws IOException {
-        Path target = fileFor(restaurant);
+        writePng(fileFor(restaurant), image);
+        PHOTOS.put(restaurant, prepare(image));
+    }
+
+    static void writePng(Path target, BufferedImage image) throws IOException {
         Files.createDirectories(target.getParent());
         Path pending = Files.createTempFile(target.getParent(), ".storefront-", ".png");
         try {
@@ -74,7 +87,6 @@ public final class VenuePhoto extends JPanel {
         } finally {
             Files.deleteIfExists(pending);
         }
-        PHOTOS.put(restaurant, prepare(image));
     }
 
     @Override protected void paintComponent(Graphics graphics) {

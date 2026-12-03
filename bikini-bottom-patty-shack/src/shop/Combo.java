@@ -14,7 +14,7 @@ public record Combo(Entree entree, Side side, Drink drink) implements MenuItem {
         return new Combo(recipe.asListed(), new Side(side), new Drink(drink, Size.SMALL));
     }
 
-    String name() { return entree.name() + " Combo"; }
+    @Override public String name() { return entree.name() + " Combo"; }
     String extras() { return side.name() + " and " + drink.describe(); }
     Combo withEntree(Entree updated) { return new Combo(updated, side, drink); }
 

@@ -15,6 +15,10 @@ final class PhotoMenu {
     private PhotoMenu() { }
 
     static void open(JButton owner, Restaurant venue, Runnable repaint) {
+        open(owner, venue, null, repaint);
+    }
+
+    static void open(JButton owner, Restaurant venue, String dish, Runnable repaint) {
         JPopupMenu options = new JPopupMenu();
         JMenuItem file = new JMenuItem("Choose image file…");
         JMenuItem paste = new JMenuItem("Paste photo");
@@ -26,30 +30,31 @@ final class PhotoMenu {
             item.setForeground(theme.ink);
             item.setFont(owner.getFont());
         }
-        file.addActionListener(e -> importPhoto(owner, venue, repaint, false));
-        paste.addActionListener(e -> importPhoto(owner, venue, repaint, true));
+        file.addActionListener(e -> importPhoto(owner, venue, dish, repaint, false));
+        paste.addActionListener(e -> importPhoto(owner, venue, dish, repaint, true));
         options.add(file);
         options.add(paste);
         options.show(owner, 0, owner.getHeight());
     }
 
-    private static void importPhoto(JButton owner, Restaurant venue, Runnable repaint, boolean fromClipboard) {
+    private static void importPhoto(JButton owner, Restaurant venue, String dish, Runnable repaint, boolean fromClipboard) {
         try {
-            BufferedImage image = fromClipboard ? readClipboard() : chooseFile(owner, venue);
+            BufferedImage image = fromClipboard ? readClipboard() : chooseFile(owner, dish == null ? venue.toString() : dish);
             if (image == null) return; // The file dialog was canceled.
-            VenuePhoto.savePhoto(venue, image);
+            if (dish == null) VenuePhoto.savePhoto(venue, image);
+            else MenuArt.savePhoto(venue, dish, image);
             repaint.run();
             for (Window window : Window.getWindows()) if (window.isShowing()) window.repaint();
         } catch (IOException | IllegalStateException | UnsupportedFlavorException | SecurityException error) {
-            JOptionPane.showMessageDialog(owner, "Could not update the storefront photo.\n" + error.getMessage(),
-                    "Storefront photo", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(owner, "Could not update this photo.\n" + error.getMessage(),
+                    "Change photo", JOptionPane.ERROR_MESSAGE);
         }
     }
 
-    private static BufferedImage chooseFile(Component owner, Restaurant venue) throws IOException {
+    private static BufferedImage chooseFile(Component owner, String name) throws IOException {
         Window window = SwingUtilities.getWindowAncestor(owner);
         FileDialog dialog = new FileDialog(window instanceof Frame frame ? frame : null,
-                "Choose a PNG or JPEG for " + venue, FileDialog.LOAD);
+                "Choose a PNG or JPEG for " + name, FileDialog.LOAD);
         try {
             dialog.setFile("*.png;*.jpg;*.jpeg");
             dialog.setVisible(true);

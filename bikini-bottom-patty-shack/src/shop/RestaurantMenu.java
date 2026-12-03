@@ -8,18 +8,12 @@ import javax.swing.border.EmptyBorder;
 
 /** The restaurant counter, with a horizontal menu and a separate order ticket. */
 final class RestaurantMenu extends JPanel {
-    enum Section {
-        COMBOS("combos"), BURGERS("Burgers"), SIDES("Sides"), DRINKS("Drinks");
-        final String label;
-        Section(String label) { this.label = label; }
-    }
-
     private final Order order;
     private final Restaurant venue;
     private final ShopTheme theme;
     private final ShopApp app;
 
-    RestaurantMenu(ShopApp app, Order order, Section section, boolean viewingCart) {
+    RestaurantMenu(ShopApp app, Order order, Restaurant.Section section, boolean viewingCart) {
         super(new BorderLayout(0, 12));
         this.app = app;
         this.order = order;
@@ -34,7 +28,6 @@ final class RestaurantMenu extends JPanel {
         toolbar.setOpaque(false);
         toolbar.add(theme.button(viewingCart ? "Back to menu" : "Restaurants", false,
                 viewingCart ? () -> app.browse(section) : app::leaveRestaurant), BorderLayout.WEST);
-        toolbar.add(type("Bikini Bottom   /   " + order.fulfillment().label, 14, true, theme.muted), BorderLayout.EAST);
         top.add(toolbar, BorderLayout.NORTH);
         JPanel banner = theme.panel(new BorderLayout(12, 0), true);
         banner.setBorder(new EmptyBorder(8, 18, 8, 10));
@@ -52,7 +45,7 @@ final class RestaurantMenu extends JPanel {
             JPanel tabs = theme.panel(new GridLayout(1, 4, 5, 0), false);
             tabs.setBorder(new EmptyBorder(4, 4, 4, 4));
             ButtonGroup group = new ButtonGroup();
-            for (Section option : Section.values()) {
+            for (Restaurant.Section option : Restaurant.Section.values()) {
                 JToggleButton tab = theme.category(option.label);
                 group.add(tab);
                 tab.setSelected(option == section);
@@ -67,42 +60,50 @@ final class RestaurantMenu extends JPanel {
         add(orderBar(viewingCart), BorderLayout.SOUTH);
     }
 
-    private JScrollPane catalog(Section section) {
+    private JScrollPane catalog(Restaurant.Section section) {
         JPanel grid = new JPanel(new GridLayout(0, 2, 12, 11));
         grid.setOpaque(false);
-        switch (section) {
-            case COMBOS -> {
-                for (Combo combo : venue.combos()) {
-                    grid.add(product(combo.name(), combo.extras(), combo.entree().name(), combo.priceCents(),
-                            "Customize", () -> app.customize(combo), "Add", () -> app.addItem(combo)));
-                }
+        for (MenuItem item : venue.items(section)) {
+            JPanel card = productCard(item);
+            if (venue == Restaurant.CHUM_BUCKET && section != Restaurant.Section.BURGERS) {
+                String name = item instanceof Drink drink ? drink.flavor() : item.name();
+                JButton photo = new JButton("Change photo");
+                photo.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+                photo.setForeground(theme.muted);
+                photo.setContentAreaFilled(false);
+                photo.setBorder(new EmptyBorder(2, 4, 2, 4));
+                photo.getAccessibleContext().setAccessibleName("Change photo for " + name);
+                photo.addActionListener(e -> PhotoMenu.open(photo, venue, name, () -> app.browse(section)));
+                JPanel tools = new JPanel(new FlowLayout(FlowLayout.TRAILING, 0, 0));
+                tools.setOpaque(false);
+                tools.add(photo);
+                card.add(tools, BorderLayout.NORTH);
             }
-            case BURGERS -> {
-                for (Signature dish : venue.signatures()) if (dish.burger()) grid.add(signatureCard(dish));
-                grid.add(product(Entree.CUSTOM_BURGER_NAME, "Choose your bun and toppings.",
-                        Entree.CUSTOM_BURGER_NAME, Menu.baseCents(Size.SMALL), "Start", app::startBurger, null, null));
-            }
-            case SIDES -> {
-                for (Signature dish : venue.signatures()) if (!dish.burger()) grid.add(signatureCard(dish));
-                for (String side : venue.menu().sides()) {
-                    grid.add(product(side, "Individual side", null, Menu.SIDE_CENTS, "Add",
-                            () -> app.addItem(new Side(side)), null, null));
-                }
-            }
-            case DRINKS -> {
-                for (String flavor : venue.menu().drinks()) {
-                    grid.add(product(flavor, "Small, Medium or Large", null, Menu.drinkCents(Size.SMALL),
-                            "Choose size", () -> app.showDrink(flavor), "Add small", () -> app.addItem(new Drink(flavor, Size.SMALL))));
-                }
-            }
+            grid.add(card);
         }
         return scroll(grid);
     }
 
-    private JPanel signatureCard(Signature dish) {
-        String quick = dish.burger() ? "Add" : "Add small";
-        return product(dish.name(), dish.description(), dish.name(), dish.startingCents(), "Customize",
-                () -> app.customize(dish), quick, () -> app.addItem(dish.asListed()));
+    private JPanel productCard(MenuItem item) {
+        if (item instanceof Combo combo) {
+            String art = venue == Restaurant.CHUM_BUCKET ? combo.name() : combo.entree().name();
+            return product(combo.name(), combo.extras(), art, combo.priceCents(),
+                    "Customize", () -> app.customize(combo), "Add", () -> app.addItem(combo));
+        }
+        if (item instanceof Entree entree) {
+            Signature dish = entree.signature();
+            if (dish == null) return product(entree.name(), "Choose your bun and toppings.",
+                    entree.name(), entree.priceCents(), "Start", app::startBurger, null, null);
+            return product(dish.name(), dish.description(), dish.name(), entree.priceCents(), "Customize",
+                    () -> app.customize(dish), dish.burger() ? "Add" : "Add small", () -> app.addItem(entree));
+        }
+        if (item instanceof Drink drink) {
+            return product(drink.flavor(), "Small, Medium or Large", venue == Restaurant.CHUM_BUCKET ? drink.flavor() : null,
+                    drink.priceCents(), "Choose size", () -> app.showDrink(drink.flavor()),
+                    "Add small", () -> app.addItem(drink));
+        }
+        return product(item.name(), "Individual side", venue == Restaurant.CHUM_BUCKET ? item.name() : null,
+                item.priceCents(), "Add", () -> app.addItem(item), null, null);
     }
 
     private JPanel product(String name, String description, String artName, int cents, String action,
@@ -113,7 +114,10 @@ final class RestaurantMenu extends JPanel {
         JButton details = new JButton("<html><b>" + name + "</b><br><span style='color:" + muted
                 + "'>" + description + "</span></html>");
         details.setHorizontalAlignment(SwingConstants.LEFT);
-        if (artName != null) details.setIcon(new MenuArt(venue, artName, 92));
+        if (artName != null) {
+            MenuArt art = new MenuArt(venue, artName, 92);
+            if (art.hasImage()) details.setIcon(art);
+        }
         details.setIconTextGap(12);
         details.setFont(new Font("Segoe UI", Font.PLAIN, 17));
         details.setForeground(theme.ink);
@@ -152,7 +156,7 @@ final class RestaurantMenu extends JPanel {
             int index = i;
             MenuItem item = items.get(i);
             Entree entree = item instanceof Combo meal ? meal.entree() : item instanceof Entree dish ? dish : null;
-            String title = item instanceof Combo meal ? meal.name() : entree != null ? entree.name() : item.describe();
+            String title = item.name();
             JPanel row = theme.panel(new BorderLayout(8, 3), false);
             row.setBorder(new EmptyBorder(10, 14, 10, 14));
             JPanel text = new JPanel(new GridLayout(0, 1, 0, 2));

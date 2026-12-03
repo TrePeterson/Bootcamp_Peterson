@@ -1,18 +1,18 @@
 # Bikini Bottom Food Shops
 
-A Java 17 Swing point-of-sale application for the Krusty Krab and the Chum Bucket. Select a pictured storefront to see its menu and cart. The Krusty Krab serves three signature burgers. The Chum Bucket serves Chumsticks, Chum Nuggets and Chumwiches. Each starts with a recipe that the customer can customize. Drinks and sides can be ordered separately.
+A Java 17 point-of-sale application for the Krusty Krab and the Chum Bucket. The Swing and console versions share a menu, pricing rules and receipt writer. Both support custom orders, pickup and delivery.
 
 Choose a storefront to browse **combos**, **Burgers**, **Sides**, or **Drinks**. Each combo bundles a customizable dish, one main side and a small drink. The order bar shows the current total. **View cart** opens the order for editing.
 
-To order a Classic Krabby Patty without lettuce, choose **Burgers → Customize**, then set **Lettuce** to **None**. The form opens with just the recipe’s ingredients. Add one from the ingredient picker or open **Recipe options** for buns, preparation and included sides. Burgers, including the Chumwich and both build-your-own burgers, have one standard portion. A plain build-your-own starts at $3.50.
+To order a Classic Krabby Patty without lettuce, choose **Burgers → Customize**, then set **Lettuce** to **None**. To add an ingredient, pick a group and choose from up to five options. **Recipe options** includes buns, preparation and included sides. Burgers come in one standard portion. A plain build-your-own starts at $3.50.
 
-In **Settings**, turn on larger text, high contrast or reduced motion at any time. Returning to the shop keeps the current order and unfinished edits. Preferences are saved in `shop-settings.properties` beside the receipts folder. Checkout offers pickup and delivery. Delivery requires an address and uses the same menu prices. The confirmed receipt records the order method.
+The **Pickup** or **Delivery** button in the top right changes the order method. Selecting delivery requires an address. After payment, click the restaurant's receipt notification to view or print the itemized order. **Settings** offers larger text, high contrast and reduced motion. Reduced motion keeps the green confirmation text and turns off the screen flash. Preferences are saved in `shop-settings.properties` beside the receipts folder.
 
 ## Open and run in IntelliJ IDEA
 
 1. Choose **Open** and select the project folder containing `bikini-bottom-food-shops.iml`.
-2. Select **Bikini Bottom Food Shops** in the run menu at the top and click the green **▶ Run** button.
-3. To edit the entry point, open **src → shop → ShopApp.java** in the Project panel. To run changes, stop the app and click **Run** again.
+2. Select **Bikini Bottom Food Shops** for the graphical app or **Bikini Bottom Console** for the numbered menu, then click **▶ Run**.
+3. In the console, type `1` for **New order** and press **Enter**. Choose a restaurant, add items and select **Checkout** to review and confirm. The entry points are `src/shop/ShopApp.java` and `src/shop/ConsoleApp.java`.
 
 The project uses Java 17. If IntelliJ asks for an SDK on a different computer, select a local JDK 17 under **File → Project Structure → Project SDK**. The run configuration uses the project folder as its working directory so the app can find the storefront photos and save new receipts.
 
@@ -28,7 +28,7 @@ The same task can be started from the VS Code PowerShell terminal:
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\run.ps1
 ```
 
-If Windows flags the downloaded script, right-click the downloaded ZIP, choose **Properties → Unblock** if available, then extract it again. For a quick demo from the release ZIP, use a Java 17+ terminal in the project folder and run `java -jar Bikini-Bottom-Food-Shops.jar`.
+Add `-Console` to this command to run the numbered menu. If Windows flags the downloaded script, right-click the downloaded ZIP, choose **Properties → Unblock** if available, then extract it again. For a quick graphical demo from the release ZIP, use a Java 17+ terminal in the project folder and run `java -jar Bikini-Bottom-Food-Shops.jar`.
 
 ## Try a $10.05 order
 

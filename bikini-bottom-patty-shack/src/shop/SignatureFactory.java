@@ -1,5 +1,7 @@
 package shop;
 
+import shop.KrustyKrab.KrustyKrabSignatureFactory;
+
 import java.util.List;
 
 /** Creates the signature recipes for one restaurant's menu. */

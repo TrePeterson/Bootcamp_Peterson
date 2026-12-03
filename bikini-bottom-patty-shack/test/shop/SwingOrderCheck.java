@@ -26,25 +26,27 @@ final class SwingOrderCheck {
         Path scratch = Files.createTempDirectory("food-shops-customization-");
         try {
             Path receipts = scratch.resolve("receipts");
-            FutureTask<String> orderFlow = new FutureTask<>(() -> {
+            FutureTask<List<String>> orderFlow = new FutureTask<>(() -> {
                 ShopApp app = new ShopApp(receipts, () -> {});
                 app.setSize(764, 541);
+                require(hasLabel(app, "Welcome to the bikini bottom!"), "Welcome headline");
                 checkMenuChoices(app);
                 String reviewed = checkKrustyKrab(app);
-                checkChumBucket(app);
+                String chumReceipt = checkChumBucket(app);
                 ShopApp reopened = new ShopApp(receipts, () -> {});
                 click(reopened, "Settings");
                 for (String option : List.of("Larger text", "High contrast", "Reduce motion")) {
                     require(button(reopened, option).isSelected(), "Saved preference on restart: " + option);
                 }
-                return reviewed;
+                return List.of(reviewed, chumReceipt);
             });
             SwingUtilities.invokeAndWait(orderFlow);
-            String reviewed = orderFlow.get();
-            try (var paths = Files.list(receipts)) {
+            List<String> expected = orderFlow.get();
+            try (var paths = Files.walk(receipts)) {
                 List<Path> saved = paths.filter(Files::isRegularFile).toList();
-                require(saved.size() == 1, "One confirmed order writes one receipt");
-                require(Files.readString(saved.get(0)).equals(reviewed), "The saved receipt matches the edited order");
+                require(saved.size() == 2, "Each confirmed restaurant order writes one receipt");
+                for (Path file : saved) require(expected.contains(Files.readString(file)),
+                        "The saved receipt matches its on-screen receipt");
             }
         } finally {
             try (var paths = Files.walk(scratch)) {
@@ -160,6 +162,11 @@ final class SwingOrderCheck {
         combo(app, "Cheddar portion").setSelectedItem("Regular");
         requireNoSize(app);
         combo(app, "Lettuce portion").setSelectedItem("None");
+        click(app, "Change order method");
+        click(app, "Delivery");
+        click(app, "Back");
+        require("None".equals(combo(app, "Lettuce portion").getSelectedItem()),
+                "Canceling a method change preserves unfinished burger edits");
         require(itemPrice(app).equals("$5.25"), "Removing a free ingredient keeps the item price");
         float normalFont = button(app, "Add to cart").getFont().getSize2D();
         click(app, "Settings");
@@ -171,6 +178,7 @@ final class SwingOrderCheck {
                 "The parked editor takes the display preferences");
         require("None".equals(combo(app, "Lettuce portion").getSelectedItem()), "Changing settings preserves unsaved choices");
         click(app, "Add to cart");
+        require(hasLabel(app, "added to cart!"), "Cart addition displays green confirmation text");
         click(app, "View cart");
         require(hasLabel(app, "No Lettuce"), "The cart displays the lettuce removal");
 
@@ -207,23 +215,31 @@ final class SwingOrderCheck {
                 "Checkout keeps the customized and default sandwiches separate");
         click(app, "Back to order");
         checkKrustyKrabBuildYourOwn(app);
+        click(app, "Change order method");
         click(app, "Delivery");
-        click(app, "Confirm order");
+        click(app, "Apply order method");
         require(hasLabel(app, "Enter a delivery address"), "Delivery requires an address");
         var address = named(app, javax.swing.JTextField.class, "Delivery address");
         address.setText("124 Conch Street");
+        click(app, "Apply order method");
+        require(checkoutDetails(app).contains("Delivery to 124 Conch Street"), "The top switch updates the checkout");
+        click(app, "Change order method");
         click(app, "Pickup");
+        click(app, "Apply order method");
         require(!checkoutDetails(app).contains("124 Conch Street"), "Pickup excludes the address");
+        click(app, "Change order method");
         click(app, "Delivery");
+        require("124 Conch Street".equals(named(app, javax.swing.JTextField.class, "Delivery address").getText()),
+                "The address is remembered within the same order");
+        click(app, "Apply order method");
         click(app, "Back to order");
         click(app, "Checkout");
-        require("124 Conch Street".equals(named(app, javax.swing.JTextField.class, "Delivery address").getText()),
-                "The address survives returning to the cart");
         String reviewed = checkoutDetails(app);
         require(reviewed.contains("Delivery to 124 Conch Street"), "The receipt identifies the delivery");
         require(reviewed.contains("3. " + BUILD_YOUR_OWN) && hasLine(reviewed, "Total: $15.30"),
                 "Checkout identifies the build-your-own item and charges its chosen options");
         click(app, "Confirm order");
+        checkPrintedReceipt(app, Restaurant.KRUSTY_KRAB, reviewed);
         return reviewed;
     }
 
@@ -245,7 +261,13 @@ final class SwingOrderCheck {
         click(app, "Checkout");
     }
 
-    private static void checkChumBucket(ShopApp app) {
+    private static String checkChumBucket(ShopApp app) {
+        click(app, "Change order method");
+        click(app, "Delivery");
+        var address = named(app, javax.swing.JTextField.class, "Delivery address");
+        require(address.getText().isEmpty(), "A new customer starts with an empty address");
+        address.setText("22 Bucket Lane");
+        click(app, "Apply order method");
         click(app, "The Chum Bucket");
         click(app, "Sides");
         click(app, "Customize Chumstick");
@@ -266,6 +288,21 @@ final class SwingOrderCheck {
         String withBurger = checkoutDetails(app);
         require(withBurger.contains("2. " + BUILD_YOUR_OWN) && hasLine(withBurger, "Total: $8.00"),
                 "Chum Bucket checkout identifies the plain build-your-own item at its base price");
+        require(withBurger.contains("Delivery to 22 Bucket Lane"), "Delivery selected on Home reaches the new order");
+        click(app, "Confirm order");
+        checkPrintedReceipt(app, Restaurant.CHUM_BUCKET, withBurger);
+        return withBurger;
+    }
+
+    private static void checkPrintedReceipt(ShopApp app, Restaurant restaurant, String expected) {
+        require(hasLabel(app, "Payment Successful"), "Paid order displays the success message");
+        String name = "View " + restaurant + " receipt";
+        require(button(app, name).getIcon() != null, "Receipt notification displays the restaurant picture");
+        click(app, name);
+        require(named(app, JTextArea.class, "Printed receipt details").getText().equals(expected),
+                "Opening the notification shows the confirmed order");
+        require(button(app, "Print receipt").isEnabled(), "The paid receipt can be printed");
+        click(app, "Back to restaurants");
     }
 
     private static void openBuildYourOwn(ShopApp app, Restaurant restaurant) {
@@ -273,17 +310,24 @@ final class SwingOrderCheck {
         click(app, BUILD_YOUR_OWN);
         requireNoSize(app);
         require(itemPrice(app).equals("$3.50"), "Build-your-own starts at the standard price");
-        require(combo(app, "Add ingredient").getItemCount() == restaurant.menu().toppings().size(),
-                "Every ingredient can be added through one control");
+        for (Category group : Category.values()) {
+            combo(app, "Ingredient group").setSelectedItem(group);
+            var ingredients = combo(app, "Add ingredient");
+            require(ingredients.getItemCount() == restaurant.menu().toppings(group).size()
+                    && ingredients.getItemCount() <= 5, "Each group offers its own short ingredient list");
+        }
     }
 
     private static void addIngredient(ShopApp app, String name) {
         JComboBox<?> choices = combo(app, "Add ingredient");
-        for (int i = 0; i < choices.getItemCount(); i++) {
-            if (name.equals(choices.getItemAt(i).toString())) {
-                choices.setSelectedIndex(i);
-                click(app, "Add ingredient");
-                return;
+        for (Category group : Category.values()) {
+            combo(app, "Ingredient group").setSelectedItem(group);
+            for (int i = 0; i < choices.getItemCount(); i++) {
+                if (name.equals(choices.getItemAt(i).toString())) {
+                    choices.setSelectedIndex(i);
+                    click(app, "Add ingredient");
+                    return;
+                }
             }
         }
         throw new AssertionError("Missing ingredient " + name);

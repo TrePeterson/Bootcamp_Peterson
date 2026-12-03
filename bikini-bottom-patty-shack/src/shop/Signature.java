@@ -35,7 +35,7 @@ public record Signature(String name, String description, String baseLabel, List<
         return make(defaultBase, Size.SMALL, defaultPortions, Set.of(), false);
     }
 
-    static Map<Topping, Integer> recipePortions(Menu menu, String... ingredients) {
+    public static Map<Topping, Integer> recipePortions(Menu menu, String... ingredients) {
         Map<Topping, Integer> portions = new LinkedHashMap<>();
         for (String ingredient : ingredients) {
             Topping topping = menu.toppings().stream().filter(t -> t.name().equals(ingredient))

@@ -1,4 +1,4 @@
-param([switch]$CompileOnly, [switch]$Test)
+param([switch]$CompileOnly, [switch]$Test, [switch]$Console)
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {
@@ -38,7 +38,8 @@ try {
         & "$jdk\bin\java.exe" -cp out shop.NativeHomeCheck
         if ($LASTEXITCODE -ne 0) { throw 'The native storefront repaint check failed.' }
     } elseif (!$CompileOnly) {
-        & "$jdk\bin\java.exe" -cp out shop.ShopApp
+        $mainClass = if ($Console) { 'shop.ConsoleApp' } else { 'shop.ShopApp' }
+        & "$jdk\bin\java.exe" -cp out $mainClass
         if ($LASTEXITCODE -ne 0) { throw 'The application exited with an error.' }
     }
 } finally {

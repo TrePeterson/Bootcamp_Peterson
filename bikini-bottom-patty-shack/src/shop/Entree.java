@@ -47,6 +47,7 @@ public record Entree(String base, Size size, Map<Topping, Integer> portions,
         return cents;
     }
 
+    @Override
     public String name() {
         return signature == null ? CUSTOM_BURGER_NAME : signature.name();
     }

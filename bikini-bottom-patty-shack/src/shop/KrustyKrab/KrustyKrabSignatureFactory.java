@@ -1,10 +1,14 @@
-package shop;
+package shop.KrustyKrab;
+
+import shop.Menu;
+import shop.Signature;
+import shop.SignatureFactory;
 
 import java.util.List;
 
 import static shop.Signature.recipePortions;
 
-final class KrustyKrabSignatureFactory implements SignatureFactory {
+public final class KrustyKrabSignatureFactory implements SignatureFactory {
     @Override
     public List<Signature> createSignatures(Menu menu) {
         return List.of(

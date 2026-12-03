@@ -32,6 +32,7 @@ public final class ShopChecks {
                 "The two restaurant menus are distinct");
         checkSignatures();
         checkReceipts();
+        ConsoleOrderCheck.run();
         SwingOrderCheck.run();
         System.out.println("Passed " + checks + " pricing, order, menu, and receipt checks.");
     }
@@ -91,10 +92,10 @@ public final class ShopChecks {
     private static void checkMenu(Menu menu) {
         equal(4, menu.buns().size(), "bun choices");
         equal(2, menu.accompaniments().size(), "included accompaniments");
-        equal(6, selections(menu, Category.PROTEIN).size(), "protein choices");
+        equal(5, selections(menu, Category.PROTEIN).size(), "protein choices");
         equal(4, selections(menu, Category.CHEESE).size(), "cheese choices");
-        equal(9, selections(menu, Category.REGULAR).size(), "regular topping choices");
-        equal(6, selections(menu, Category.CONDIMENT).size(), "condiment choices");
+        equal(5, selections(menu, Category.REGULAR).size(), "regular topping choices");
+        equal(5, selections(menu, Category.CONDIMENT).size(), "condiment choices");
         require(menu.drinks().size() >= 2 && menu.sides().size() >= 2, "drink and main side choices");
     }
 

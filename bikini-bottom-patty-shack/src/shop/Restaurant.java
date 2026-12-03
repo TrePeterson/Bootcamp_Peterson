@@ -1,5 +1,6 @@
 package shop;
 
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -7,6 +8,12 @@ import java.util.Map;
 public enum Restaurant {
     KRUSTY_KRAB("Krusty Krab", Menu.krustyKrab()),
     CHUM_BUCKET("Chum Bucket", Menu.chumBucket());
+
+    enum Section {
+        COMBOS("combos"), BURGERS("Burgers"), SIDES("Sides"), DRINKS("Drinks");
+        final String label;
+        Section(String label) { this.label = label; }
+    }
 
     private static final Map<Restaurant, List<Signature>> SIGNATURES;
 
@@ -43,6 +50,28 @@ public enum Restaurant {
         return List.of(Combo.of(recipes.get(0), sides.get(0), drinks.get(1)),
                 Combo.of(recipes.get(1), sides.get(1), drinks.get(0)),
                 Combo.of(recipes.get(2), sides.get(0), drinks.get(2)));
+    }
+
+    List<MenuItem> items(Section section) {
+        List<MenuItem> items = new ArrayList<>();
+        switch (section) {
+            case COMBOS -> items.addAll(combos());
+            case BURGERS, SIDES -> {
+                boolean burgers = section == Section.BURGERS;
+                for (Signature dish : signatures()) {
+                    if (dish.burger() == burgers) items.add(dish.asListed());
+                }
+                if (burgers) {
+                    items.add(menu.plainBurger());
+                } else {
+                    for (String side : menu.sides()) items.add(new Side(side));
+                }
+            }
+            case DRINKS -> {
+                for (String flavor : menu.drinks()) items.add(new Drink(flavor, Size.SMALL));
+            }
+        }
+        return List.copyOf(items);
     }
 
     @Override

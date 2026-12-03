@@ -2,8 +2,6 @@ package shop;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 import java.awt.*;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -18,10 +16,16 @@ public final class ShopApp extends JPanel {
     private final JToggleButton shopTab = ShopTheme.KRUSTY_KRAB.category("Shop");
     private final JToggleButton settingsTab = ShopTheme.KRUSTY_KRAB.category("Settings");
     private final JButton exitButton;
+    private final JButton methodButton;
+    private Order.Fulfillment homeMethod = Order.Fulfillment.PICKUP;
+    private String homeAddress = "";
+    private final JLabel feedback = RestaurantMenu.type("", 19, true, Color.WHITE);
+    private final Timer feedbackTimer = new Timer(32, e -> updateFeedback());
+    private long feedbackStarted;
     private JComponent shopPage;
     private Order order;
     private boolean viewingCart;
-    private RestaurantMenu.Section section = RestaurantMenu.Section.COMBOS;
+    private Restaurant.Section section = Restaurant.Section.COMBOS;
 
     public ShopApp(Path receiptsDirectory, Runnable exit) {
         super(new BorderLayout());
@@ -40,6 +44,10 @@ public final class ShopApp extends JPanel {
         group.add(settingsTab);
         tabs.add(shopTab);
         tabs.add(settingsTab);
+        methodButton = city.button("Pickup", false, this::chooseFulfillment);
+        methodButton.getAccessibleContext().setAccessibleName("Change order method");
+        methodButton.setToolTipText("Change pickup or delivery");
+        tabs.add(methodButton);
         shopTab.addActionListener(e -> { if (deck.getComponent(0) != shopPage) display(shopPage); });
         settingsTab.addActionListener(e -> { if (deck.getComponent(0) == shopPage) showSettings(); });
         exitButton = city.button("Exit", false, exit);
@@ -47,6 +55,12 @@ public final class ShopApp extends JPanel {
         navigation.add(tabs, BorderLayout.EAST);
         add(navigation, BorderLayout.NORTH);
         add(deck, BorderLayout.CENTER);
+        feedback.setOpaque(true);
+        feedback.setBackground(new Color(0x12603D));
+        feedback.setHorizontalAlignment(SwingConstants.CENTER);
+        feedback.setBorder(new EmptyBorder(7, 12, 7, 12));
+        feedback.setVisible(false);
+        add(feedback, BorderLayout.SOUTH);
         showHome(null);
     }
 
@@ -65,9 +79,14 @@ public final class ShopApp extends JPanel {
     }
 
     private void display(JComponent page) {
+        clearFeedback();
         shopPage = page;
         shopTab.setSelected(true);
         exitButton.setVisible(order == null);
+        Order.Fulfillment method = order == null ? homeMethod : order.fulfillment();
+        methodButton.setText(method.label + " · Change");
+        methodButton.setVisible(!"Printed receipt".equals(page.getName()));
+        methodButton.setEnabled(!"Order method".equals(page.getName()));
         showPage(page);
     }
 
@@ -84,6 +103,8 @@ public final class ShopApp extends JPanel {
     }
 
     private void showSettings() {
+        clearFeedback();
+        methodButton.setEnabled(false);
         JPanel page = counterPage("Settings", "Choose how the shop looks and moves.");
         JPanel choices = new JPanel(new GridLayout(0, 1, 0, 8));
         choices.setOpaque(false);
@@ -134,16 +155,26 @@ public final class ShopApp extends JPanel {
     }
 
     private void showHome(String notice) {
+        showHome(notice, null);
+    }
+
+    private void showHome(String notice, PrintedReceipt printed) {
         order = null;
+        homeMethod = Order.Fulfillment.PICKUP;
+        homeAddress = "";
         JPanel page = new JPanel(new BorderLayout());
         page.setBackground(ShopTheme.KRUSTY_KRAB.background);
         page.add(new CityHome(restaurant -> {
             order = new Order(restaurant);
+            order.setFulfillment(homeMethod);
+            order.setDeliveryAddress(homeAddress);
             viewingCart = false;
-            section = RestaurantMenu.Section.COMBOS;
+            section = Restaurant.Section.COMBOS;
             showOrder();
         }, null));
-        if (notice != null) {
+        if (printed != null) {
+            page.add(printed.notification(() -> display(printed.view(() -> display(page)))), BorderLayout.SOUTH);
+        } else if (notice != null) {
             JLabel status = RestaurantMenu.type(notice, 14, true, new Color(0xD5F6EB));
             status.setBorder(new EmptyBorder(10, 20, 10, 20));
             status.setOpaque(true);
@@ -213,7 +244,7 @@ public final class ShopApp extends JPanel {
         display(new RestaurantMenu(this, order, section, viewingCart));
     }
 
-    void browse(RestaurantMenu.Section choice) {
+    void browse(Restaurant.Section choice) {
         section = choice;
         viewingCart = false;
         showOrder();
@@ -263,6 +294,67 @@ public final class ShopApp extends JPanel {
     void addItem(MenuItem item) {
         order.add(item);
         showOrder();
+        showFeedback("added to cart!");
+    }
+
+    private void showFeedback(String message) {
+        feedback.setText(message);
+        feedback.setVisible(true);
+        feedbackStarted = System.nanoTime();
+        feedbackTimer.setInitialDelay(settings.reduceMotion ? 1500 : 32);
+        feedbackTimer.setDelay(32);
+        feedbackTimer.restart();
+        revalidate();
+        repaint();
+    }
+
+    private void clearFeedback() {
+        feedbackTimer.stop();
+        feedback.setVisible(false);
+    }
+
+    private void updateFeedback() {
+        long elapsed = (System.nanoTime() - feedbackStarted) / 1_000_000;
+        if (elapsed >= 1500) {
+            clearFeedback();
+            revalidate();
+        } else if (elapsed >= 450 || settings.reduceMotion) {
+            feedbackTimer.setDelay((int) (1500 - elapsed));
+        }
+        repaint();
+    }
+
+    @Override protected void paintChildren(Graphics graphics) {
+        super.paintChildren(graphics);
+        if (!feedback.isVisible() || settings.reduceMotion) return;
+        double remaining = 1 - (System.nanoTime() - feedbackStarted) / 450_000_000.0;
+        if (remaining <= 0) return;
+        Graphics g = graphics.create();
+        g.setColor(new Color(36, 195, 100, (int) (105 * remaining)));
+        g.fillRect(0, 0, getWidth(), feedback.getY());
+        g.dispose();
+    }
+
+    @Override public void removeNotify() {
+        clearFeedback();
+        super.removeNotify();
+    }
+
+    private void chooseFulfillment() {
+        JComponent previous = shopPage;
+        Order.Fulfillment method = order == null ? homeMethod : order.fulfillment();
+        String address = order == null ? homeAddress : order.deliveryAddress();
+        display(new FulfillmentPanel(theme(), method, address, (selected, entered) -> {
+            if (order == null) {
+                homeMethod = selected;
+                homeAddress = entered;
+            } else {
+                order.setFulfillment(selected);
+                order.setDeliveryAddress(entered);
+            }
+            if ("Checkout".equals(previous.getName())) showCheckout();
+            else display(previous);
+        }, () -> display(previous)));
     }
 
     void showDrink(String flavor) {
@@ -306,66 +398,11 @@ public final class ShopApp extends JPanel {
     void showCheckout() {
         if (order.isEmpty()) return;
         JPanel page = counterPage("Checkout", "Review the items and total before confirming.");
+        page.setName("Checkout");
         JScrollPane receiptPreview = paperText(order.describe(), true);
-        JTextArea summary = (JTextArea) receiptPreview.getViewport().getView();
-        JPanel review = new JPanel(new BorderLayout(0, 8));
-        review.setOpaque(false);
-        JPanel fulfillment = theme().panel(new BorderLayout(10, 4), false);
-        fulfillment.setBorder(new EmptyBorder(8, 12, 8, 12));
-        JPanel modes = new JPanel(new FlowLayout(FlowLayout.LEADING, 6, 0));
-        modes.setOpaque(false);
-        modes.add(label("Order method", 15, Font.BOLD));
-        JPanel addressRow = new JPanel(new BorderLayout(8, 0));
-        addressRow.setOpaque(false);
-        JLabel addressLabel = label("Delivery address", 14, Font.BOLD);
-        JTextField address = new JTextField(order.deliveryAddress());
-        address.setFont(new Font("Segoe UI", Font.PLAIN, 15));
-        address.setBackground(theme().surface);
-        address.setForeground(theme().ink);
-        address.setCaretColor(theme().ink);
-        address.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(theme().muted),
-                new EmptyBorder(5, 8, 5, 8)));
-        addressLabel.setLabelFor(address);
-        address.getAccessibleContext().setAccessibleName("Delivery address");
-        addressRow.add(addressLabel, BorderLayout.WEST);
-        addressRow.add(address);
-        addressRow.setVisible(order.fulfillment() == Order.Fulfillment.DELIVERY);
+        page.add(receiptPreview, BorderLayout.CENTER);
         JLabel error = label(" ", 14, Font.BOLD);
-        error.setForeground(theme().accent);
         error.getAccessibleContext().setAccessibleName("Checkout message");
-        ButtonGroup group = new ButtonGroup();
-        for (Order.Fulfillment method : Order.Fulfillment.values()) {
-            JToggleButton toggle = theme().category(method.label);
-            group.add(toggle);
-            toggle.setSelected(order.fulfillment() == method);
-            toggle.addActionListener(e -> {
-                order.setFulfillment(method);
-                addressRow.setVisible(method == Order.Fulfillment.DELIVERY);
-                error.setText(" ");
-                summary.setText(order.describe());
-                summary.setCaretPosition(0);
-                if (addressRow.isVisible()) address.requestFocusInWindow();
-                review.revalidate();
-                review.repaint();
-            });
-            modes.add(toggle);
-        }
-        address.getDocument().addDocumentListener(new DocumentListener() {
-            private void changed() {
-                order.setDeliveryAddress(address.getText());
-                error.setText(" ");
-                summary.setText(order.describe());
-                summary.setCaretPosition(0);
-            }
-            public void insertUpdate(DocumentEvent e) { changed(); }
-            public void removeUpdate(DocumentEvent e) { changed(); }
-            public void changedUpdate(DocumentEvent e) { changed(); }
-        });
-        fulfillment.add(modes, BorderLayout.NORTH);
-        fulfillment.add(addressRow);
-        review.add(fulfillment, BorderLayout.NORTH);
-        review.add(receiptPreview);
-        page.add(review);
         JPanel bottom = new JPanel(new BorderLayout(0, 8));
         bottom.setOpaque(false);
         bottom.add(error, BorderLayout.NORTH);
@@ -374,13 +411,14 @@ public final class ShopApp extends JPanel {
         controls.add(button("Back to order", false, this::showOrder));
         controls.add(button("Confirm order", true, () -> {
             if (order.needsAddress()) {
-                error.setText("Enter a delivery address to confirm this order.");
-                address.requestFocusInWindow();
+                chooseFulfillment();
                 return;
             }
             try {
                 Path receipt = receipts.save(order);
-                showHome(order.fulfillment().label + " order complete. Receipt saved to " + receipt);
+                PrintedReceipt printed = new PrintedReceipt(order.restaurant(), receipt, order.describe());
+                showHome(null, printed);
+                showFeedback("Payment Successful");
             } catch (IOException | SecurityException ex) {
                 error.setText("Could not save the receipt. Check folder access and try again.");
                 error.setToolTipText(ex.getMessage());
