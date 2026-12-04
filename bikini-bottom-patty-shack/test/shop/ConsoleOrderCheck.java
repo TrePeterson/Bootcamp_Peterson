@@ -9,6 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 final class ConsoleOrderCheck {
     static void run() throws IOException {
@@ -26,12 +27,14 @@ final class ConsoleOrderCheck {
                     "6", "1", "1", "0");
             require(result.contains("Enter a number from 0 to 1.") && result.contains("Add an item before checkout.")
                     && result.contains("Enter a delivery address."), "Console validates input on the current screen");
+            String cardContents = result.lines().filter(line -> line.startsWith("| ") && line.endsWith(" |"))
+                    .map(line -> line.substring(2, line.length() - 2).stripTrailing()).collect(Collectors.joining("\n"));
             try (var files = Files.walk(receipts)) {
                 List<Path> saved = files.filter(Files::isRegularFile).toList();
                 require(saved.size() == 2, "One receipt per confirmed console order");
                 for (Path path : saved) {
                     String receipt = Files.readString(path);
-                    require(result.contains(receipt), "The saved receipt matches the review");
+                    require(cardContents.contains(receipt), "The saved receipt matches the review");
                     if (receipt.startsWith("Krusty Krab")) {
                         require(receipt.contains("Delivery to 124 Conch St") && receipt.endsWith("Total: $10.05"),
                                 "Console demo order uses shared menu prices");
@@ -46,6 +49,15 @@ final class ConsoleOrderCheck {
             session(unpaid, "1", "2", "3", "3", "0", "1", "0"); // Discard a Chum Tots order
             session(unpaid, "1", "1", "3", "1", "6", "1");      // EOF at confirmation
             require(!Files.exists(unpaid), "Unconfirmed console orders produce no receipt");
+
+            String[] themeSwitches = {"1", "1", "0", "1", "2", "0", "0"};
+            String themed = session(unpaid, true, themeSwitches);
+            require(themed.contains("\u001B[91m|\u001B[0m \u001B[1;93mKrusty Krab\u001B[0m")
+                    && themed.contains("\u001B[95m|\u001B[0m \u001B[1;92mChum Bucket\u001B[0m")
+                    && themed.lastIndexOf("\u001B[94m+") > themed.indexOf("\u001B[1;92mChum Bucket"),
+                    "Restaurant palettes apply to the active order and reset at the main menu");
+            require(themed.replaceAll("\u001B\\[[0-9;]*m", "").equals(session(unpaid, themeSwitches)),
+                    "The plain console keeps the same borders and layout");
         } finally {
             try (var files = Files.walk(temp)) {
                 for (Path file : files.sorted(Comparator.reverseOrder()).toList()) Files.delete(file);
@@ -55,9 +67,14 @@ final class ConsoleOrderCheck {
     }
 
     private static String session(Path receipts, String... lines) throws IOException {
+        return session(receipts, false, lines);
+    }
+
+    private static String session(Path receipts, boolean useColor, String... lines) throws IOException {
         var bytes = new ByteArrayOutputStream();
         try (var out = new PrintStream(bytes, true, StandardCharsets.UTF_8)) {
-            new ConsoleApp(new StringReader(String.join("\n", lines) + "\n"), out, new ReceiptWriter(receipts)).run();
+            new ConsoleApp(new StringReader(String.join("\n", lines) + "\n"), out,
+                    new ReceiptWriter(receipts), useColor).run();
         }
         return bytes.toString(StandardCharsets.UTF_8).replace("\r\n", "\n");
     }

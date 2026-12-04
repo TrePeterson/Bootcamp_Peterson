@@ -14,6 +14,8 @@ The **Pickup** or **Delivery** button in the top right changes the order method.
 2. Select **Bikini Bottom Food Shops** for the graphical app or **Bikini Bottom Console** for the numbered menu, then click **▶ Run**.
 3. In the console, type `1` for **New order** and press **Enter**. Choose a restaurant, add items and select **Checkout** to review and confirm. The entry points are `src/shop/ShopApp.java` and `src/shop/ConsoleApp.java`.
 
+The console uses a different border and heading palette for each restaurant. Set the `NO_COLOR` environment variable or add `-Dshop.color=false` to the console run configuration’s VM options to use plain text borders.
+
 The project uses Java 17. If IntelliJ asks for an SDK on a different computer, select a local JDK 17 under **File → Project Structure → Project SDK**. The run configuration uses the project folder as its working directory so the app can find the storefront photos and save new receipts.
 
 ## Open and run in VS Code on Windows
