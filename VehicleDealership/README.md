@@ -1,5 +1,7 @@
 # Ryuk Motors — Sales and Leasing
 
+For the Spring Boot and MySQL workshop, open the [Vehicle REST API](dealership-api/README.md).
+
 Parts 1 and 2 of Tre Peterson's Object-Oriented Car Dealership workshop in one application. This Maven project builds on the Ryuk Motors inventory app with sales contracts, lease contracts, financing calculations, and an append-only contract history. The Death Note-inspired console keeps its crimson, violet, and cool-gray accents.
 
 Open this `VehicleDealership` project for both workshops. Inventory management, sales, and leasing share one menu, one Maven build, and the `org.example` package.

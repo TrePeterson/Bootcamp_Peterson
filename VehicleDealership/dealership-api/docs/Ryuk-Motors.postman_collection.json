@@ -1,0 +1,166 @@
+{
+  "info": {
+    "name": "Ryuk Motors Vehicle API",
+    "description": "Read and search vehicles, then create, update, and delete one workshop example. The details request uses a vehicle from the dealership SQL seed data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List all vehicles",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/vehicles",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vehicles"
+          ]
+        },
+        "description": "Returns all vehicles."
+      }
+    },
+    {
+      "name": "Search vehicles by make and model",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/vehicles?make=Tesla&model=Model%20S%20Plaid",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vehicles"
+          ],
+          "query": [
+            {
+              "key": "make",
+              "value": "Tesla"
+            },
+            {
+              "key": "model",
+              "value": "Model S Plaid"
+            }
+          ]
+        },
+        "description": "Combines two search filters. This example matches the Tesla Model S Plaid in the dealership seed data."
+      }
+    },
+    {
+      "name": "Get a vehicle by VIN",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/vehicles/CYBERVIN000000001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vehicles",
+            "CYBERVIN000000001"
+          ]
+        },
+        "description": "Looks up a single vehicle from the dealership seed data."
+      }
+    },
+    {
+      "name": "Create a vehicle",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:8080/api/vehicles",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vehicles"
+          ]
+        },
+        "description": "Creates the demo Toyota. Expect 201 Created.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vin\": \"DEMOVIN0000000001\",\n  \"year\": 2024,\n  \"make\": \"Toyota\",\n  \"model\": \"Camry\",\n  \"vehicleType\": \"Sedan\",\n  \"color\": \"Blue\",\n  \"mileage\": 8500,\n  \"price\": 24000,\n  \"sold\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Update the demo vehicle",
+      "request": {
+        "method": "PUT",
+        "url": {
+          "raw": "http://localhost:8080/api/vehicles/DEMOVIN0000000001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vehicles",
+            "DEMOVIN0000000001"
+          ]
+        },
+        "description": "Replaces the demo vehicle with the updated price and mileage.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vin\": \"DEMOVIN0000000001\",\n  \"year\": 2024,\n  \"make\": \"Toyota\",\n  \"model\": \"Camry\",\n  \"vehicleType\": \"Sedan\",\n  \"color\": \"Blue\",\n  \"mileage\": 8650,\n  \"price\": 23500,\n  \"sold\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Delete the demo vehicle",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:8080/api/vehicles/DEMOVIN0000000001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vehicles",
+            "DEMOVIN0000000001"
+          ]
+        },
+        "description": "Removes the demo vehicle created by the POST request."
+      }
+    }
+  ]
+}
